@@ -77,6 +77,79 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
 .timer{font-size:40px}.goal-row{flex-direction:column}.goal-row button{padding:13px}
 }
 </style>
+<style>
+/* LIFEPLANNER — Reference-inspired Obsidian Signature */
+:root{
+ --bg:#080d1b;--panel:#141b30;--panel2:#1d2741;--text:#f7f8fc;
+ --muted:#aab4ca;--line:rgba(193,204,230,.13);--accent:#ff862f;
+ --accent2:#ffb45e;--green:#38d6a1;--red:#ff627d;
+}
+body{
+ background:
+ radial-gradient(900px 480px at 95% -8%,rgba(255,129,54,.15),transparent 62%),
+ radial-gradient(700px 520px at -10% 35%,rgba(81,100,170,.15),transparent 65%),
+ var(--bg)!important;
+ color:var(--text)!important;
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+body.light{
+ --bg:#f3f5fa;--panel:#fff;--panel2:#f0f3f9;--text:#172039;
+ --muted:#77839d;--line:rgba(30,43,75,.11);
+ background:radial-gradient(700px 440px at 100% 0%,rgba(255,132,47,.1),transparent 65%),var(--bg)!important;
+}
+.logo{font-weight:950!important;letter-spacing:1.15px!important}
+.logo span{color:var(--accent)!important}
+.card,.stat,.module,.section-card,.column,.profile,.quick a,.habit,.task,.transaction{
+ border-color:var(--line)!important;
+ box-shadow:0 16px 42px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.025);
+}
+.card,.stat,.module,.section-card,.column{
+ background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel) 88%,#35415e))!important;
+ border-radius:21px!important;
+}
+body.light .card,body.light .stat,body.light .module,body.light .section-card,body.light .column{
+ background:var(--panel)!important;box-shadow:0 12px 32px rgba(35,47,80,.07);
+}
+.hero,.focus-card{
+ background:
+ radial-gradient(500px 240px at 100% 0%,rgba(255,132,47,.23),transparent 65%),
+ linear-gradient(125deg,#202b49,#141b30 60%,#30243b)!important;
+ border:1px solid rgba(255,173,103,.24)!important;
+ border-radius:26px!important;
+ box-shadow:0 22px 60px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);
+}
+body.light .hero,body.light .focus-card{
+ background:linear-gradient(125deg,#fff1e7,#fff 65%,#f4effb)!important;
+ border-color:#f0d7c8!important;
+}
+button,.primary{
+ background:linear-gradient(135deg,#ff9d4d,#f47725)!important;color:#fff!important;
+ border:0!important;border-radius:13px!important;
+ box-shadow:0 8px 22px rgba(255,132,47,.18);transition:.18s;
+}
+button:hover,.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.secondary,.icon-btn,.mode,.filter{
+ background:var(--panel2)!important;color:var(--text)!important;
+ border:1px solid var(--line)!important;box-shadow:none!important;
+}
+.back{
+ display:inline-flex!important;align-items:center;gap:8px;
+ color:var(--text)!important;text-decoration:none!important;
+ background:var(--panel)!important;border:1px solid var(--line)!important;
+ border-radius:13px!important;padding:10px 14px!important;
+ font-size:13px!important;font-weight:750!important;
+ box-shadow:0 7px 20px rgba(0,0,0,.12)!important;
+}
+.back:hover{border-color:var(--accent)!important}
+input,select,textarea{
+ background:var(--panel2)!important;color:var(--text)!important;
+ border:1px solid var(--line)!important;border-radius:13px!important;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(255,132,47,.10)}
+h1,h2,h3{letter-spacing:-.35px}
+.progress{background:rgba(120,130,160,.22)!important}
+.progress div,.budget-track div{background:linear-gradient(90deg,#ffc06b,#ff842f)!important}
+</style>
 </head>
 <body>
 <div class="wrap">

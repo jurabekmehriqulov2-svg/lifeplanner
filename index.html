@@ -1,193 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#11152d">
-<title>LIFEPLANNER — Your Life, Your System</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>LIFEPLANNER — Shaxsiy boshqaruv markazi</title>
 <style>
-:root{
- --bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
- --orange:#ff762b;--text:#f8f8fc;--muted:#a9aec8;--line:#343b60;
-}
-body.light{
- --bg:#f3f5fa;--panel:#fff;--panel2:#edf0f7;
- --text:#172033;--muted:#718096;--line:#dce1ec;
-}
+:root{--bg:#080d1b;--panel:#141b30;--panel2:#1d2741;--text:#f7f8fc;--muted:#aab4ca;--line:rgba(193,204,230,.13);--orange:#ff862f}
+body.light{--bg:#f3f5fa;--panel:#fff;--panel2:#f0f3f9;--text:#172039;--muted:#77839d;--line:rgba(30,43,75,.11)}
 *{box-sizing:border-box}
-body{
- margin:0;background:radial-gradient(ellipse at top right,#33233c 0%,transparent 38%),var(--bg);
- color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- transition:background .25s,color .25s;
-}
-.wrap{max-width:1120px;margin:auto;padding:24px 20px 100px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:35px}
-.logo{font-size:21px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--orange)}
-.profile{
- display:flex;align-items:center;gap:10px;
- background:var(--panel);padding:7px 13px 7px 7px;
- border:1px solid var(--line);border-radius:30px;
- color:var(--text);font-size:13px;text-decoration:none;
-}
-.avatar{
- width:39px;height:39px;border-radius:50%;overflow:hidden;
- background:var(--panel2);border:2px solid var(--orange);
- display:flex;align-items:center;justify-content:center;
- color:var(--orange);font-weight:900;font-size:17px;flex-shrink:0;
-}
+body{margin:0;background:radial-gradient(900px 480px at 95% -8%,#422b31aa,transparent 62%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:22px 20px 110px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px}
+.logo{font-size:21px;font-weight:950;letter-spacing:1.1px}.logo span{color:var(--orange)}
+.head-right{display:flex;align-items:center;gap:10px}
+.bell,.profile{border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none}
+.bell{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.profile{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:30px}
+.avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;background:var(--panel2);border:2px solid var(--orange);display:grid;place-items:center;color:var(--orange);font-weight:900}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.profile-info{display:flex;flex-direction:column;gap:3px}
-.profile-info strong{font-size:13px}
-.profile-info small{font-size:10px;color:var(--muted)}
-h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 10px}
-h1 span{color:var(--orange)}
-.sub{color:var(--muted);margin-bottom:28px}
-.hero{
- background:linear-gradient(120deg,#272d51,#1c2140 65%,#402b43);
- border:1px solid #41476a;border-radius:25px;padding:25px;
- margin-bottom:20px;position:relative;overflow:hidden;
-}
-body.light .hero{background:linear-gradient(120deg,#fff0e7,#fff,#f5eafa);border-color:#f0d4c4}
-.hero:after{content:"✦";position:absolute;right:25px;top:10px;font-size:100px;color:#ffffff0b}
-.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}
-.score{font-size:54px;font-weight:850;margin:17px 0 5px}
-.score span{font-size:20px;color:var(--orange)}
-.progress{height:9px;background:#10152d;border-radius:20px;overflow:hidden;margin:17px 0 10px}
-.progress div{height:100%;width:0;background:linear-gradient(90deg,#ff9a43,var(--orange));border-radius:20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
-.stat,.module{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px}
-.stat small{color:var(--muted);display:block;margin-bottom:9px}
-.stat strong{font-size:23px}
-.section-title{font-size:20px;font-weight:800;margin:28px 0 15px}
-.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.module{display:block;text-decoration:none;color:var(--text);transition:.2s;min-height:150px}
-.module:active{transform:scale(.98)}
-.module:hover{border-color:var(--orange)}
-.module .emoji{font-size:27px;margin-bottom:16px}
-.module h3{margin:0 0 7px;font-size:18px}
-.module p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
-.arrow{color:var(--orange);float:right}
-.quick{display:flex;gap:10px;flex-wrap:wrap}
-.quick a{color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);padding:12px 16px;border-radius:14px;font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:45px}
-@media(min-width:750px){.modules{grid-template-columns:repeat(4,1fr)}.hero{padding:34px}.module{min-height:175px}}
-@media(max-width:430px){
- .wrap{padding:19px 14px 90px}.stats{gap:8px}
- .stat{padding:13px 10px}.stat strong{font-size:19px}
- .stat small{font-size:11px}.profile-info small{display:none}
- .profile{padding-right:9px}
-}
+.profile-info{display:grid;gap:2px}.profile-info strong{font-size:12px}.profile-info small{font-size:9px;color:var(--muted)}
+.welcome{position:relative;overflow:hidden;padding:30px 28px 28px;border:1px solid rgba(255,181,115,.2);border-radius:27px;margin-bottom:18px;
+ background:linear-gradient(90deg,rgba(9,15,31,.97) 0%,rgba(13,20,39,.78) 55%,rgba(20,24,42,.15) 100%),
+ radial-gradient(ellipse at 80% 20%,#e28a68 0%,#6a5067 22%,transparent 55%),
+ linear-gradient(160deg,#182b48 20%,#3a3c5a 58%,#111a31 80%);
+ box-shadow:0 22px 60px #0005}
+.welcome:before{content:"";position:absolute;inset:45% -5% -2%;opacity:.55;background:linear-gradient(145deg,transparent 0 25%,#18243e 25.3% 40%,transparent 40.3%),linear-gradient(35deg,transparent 0 22%,#101a30 22.3% 52%,transparent 52.3%),linear-gradient(155deg,transparent 0 42%,#0b1428 42.3% 70%,transparent 70.3%);pointer-events:none}
+.welcome>*{position:relative;z-index:1}
+.welcome .eyebrow{color:#ffbd83;font-size:11px;font-weight:800;letter-spacing:1.7px}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.12;margin:13px 0 8px;max-width:620px}
+h1 span{color:#ff984b}.sub{color:#d0d5e3;margin:0;font-size:14px}
+.score-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;margin-top:25px;padding:21px 23px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(130deg,rgba(25,32,56,.96),rgba(20,26,46,.9));box-shadow:0 18px 48px #0003}
+.score-label{font-size:13px;color:#c4cbe0;font-weight:700}.score{font-size:53px;line-height:1;font-weight:900;margin:12px 0 8px}.score small{font-size:19px;color:#aab4ca;font-weight:600}
+.score-note{color:#b6c1d7;font-size:12px}
+.score-track{height:8px;max-width:400px;background:#ffffff20;border-radius:20px;overflow:hidden;margin-top:17px}
+.score-track div{height:100%;width:0;background:linear-gradient(90deg,#9b8df5,#39d9a6);border-radius:20px}
+.ring{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff8b36 0deg,#f7c84a 180deg,#37d7a2 260deg,#ffffff20 260deg);position:relative}
+.ring:before{content:"";position:absolute;inset:9px;background:#171e35;border-radius:50%}
+.ring strong{z-index:1;font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:17px 0 28px}
+.stat{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--panel);box-shadow:0 12px 30px #0002}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:9px}.stat strong{font-size:20px}
+.section-title{font-size:19px;font-weight:850;margin:28px 0 14px}
+.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.module{min-height:145px;padding:17px;border-radius:21px;border:1px solid var(--line);color:var(--text);text-decoration:none;position:relative;overflow:hidden;transition:.2s;box-shadow:0 15px 35px #0002}
+.module:active{transform:scale(.98)}.module:hover{transform:translateY(-2px);border-color:#ff9b58}
+.module:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-55px;top:-65px;background:#ffffff0b}
+.module .emoji{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:13px;background:#ffffff19}
+.module h3{margin:0 0 5px;font-size:16px}.module p{margin:0;color:#c2c9dc;font-size:12px;line-height:1.45}
+.module .arrow{position:absolute;right:16px;bottom:17px;font-size:21px}
+.module.finance{background:linear-gradient(135deg,#593c80,#28203f 85%)}
+.module.habits{background:linear-gradient(135deg,#145c4e,#142b34 85%)}
+.module.productivity{background:linear-gradient(135deg,#1d5484,#182b4a 85%)}
+.module.tasks{background:linear-gradient(135deg,#74374f,#30213e 85%)}
+.quick{display:flex;gap:9px;flex-wrap:wrap}.quick a{color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);padding:11px 14px;border-radius:13px;font-size:12px}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,680px);display:flex;justify-content:space-around;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(16,22,41,.94);border:1px solid #ffffff18;border-bottom:0;border-radius:24px 24px 0 0;backdrop-filter:blur(22px);box-shadow:0 -12px 40px #0004}
+.bottom-nav a{color:#aab3c9;text-decoration:none;text-align:center;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:48px}
+.bottom-nav .nav-icon{font-size:20px}.bottom-nav a.active{color:#ff9a4d}
+.bottom-nav .add{width:48px;height:48px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff9d4d,#f47725);color:white;font-size:27px;box-shadow:0 8px 25px #ff842f55}
+footer{text-align:center;color:var(--muted);font-size:10px;margin-top:35px}
+@media(min-width:760px){.modules{grid-template-columns:repeat(4,1fr)}.welcome{padding:36px}.score-card{max-width:680px}.bottom-nav{bottom:18px;border-radius:22px;border-bottom:1px solid #ffffff18}}
+@media(max-width:480px){.wrap{padding:16px 14px 105px}.profile-info small{display:none}.profile{padding-right:8px}.welcome{padding:23px 18px}.score-card{padding:17px;gap:8px}.score{font-size:44px}.ring{width:88px;height:88px}.ring:before{inset:7px}.ring strong{font-size:18px}.stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:17px}.stat small{font-size:10px}.module{padding:14px;min-height:139px}.module h3{font-size:14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
  <div class="logo">LIFE<span>PLANNER.</span></div>
-
- <a class="profile" href="settings.html">
-  <div class="avatar" id="avatar">
-   <span id="initial">?</span>
-  </div>
-  <div class="profile-info">
-   <strong id="profileName">Mening profilim</strong>
-   <small>✦ SHAXSIY HUDUDIM</small>
-  </div>
- </a>
-</header>
-
-<main>
- <h1>Hayotingizni<br><span>boshqarishni boshlang.</span></h1>
- <p class="sub" id="today">Bugun — yangi imkoniyatlar kuni.</p>
-
- <section class="hero">
-  <div class="hero-top">
-   <span>✦ YOUR KUNLIK NATIJA</span>
-   <span>UMUMIY KO‘RINISH</span>
-  </div>
-  <div class="score"><span id="score">0</span><span>/100</span></div>
-  <strong>Kunlik hayot ko‘rsatkichi</strong>
-  <div class="progress"><div id="bar"></div></div>
-  <div class="hero-top">
-   <span>Bugungi rivojlanish</span>
-   <span id="scoreText">Boshlash vaqti!</span>
-  </div>
- </section>
-
- <section class="stats">
-  <div class="stat"><small>📅 Bugungi sana</small><strong id="date">—</strong></div>
-  <div class="stat"><small>🎯 Maqsadlar</small><strong>4 bo‘lim</strong></div>
-  <div class="stat"><small>⚡ Tizim</small><strong>Faol</strong></div>
- </section>
-
- <div class="section-title">✦ Shaxsiy boshqaruv markazi</div>
- <section class="modules">
-  <a class="module" href="finance.html">
-   <div class="emoji">💰</div><span class="arrow">↗</span>
-   <h3>Moliya</h3><p>Daromad, xarajat, qarz va jamg‘arma nazorati.</p>
+ <div class="head-right">
+  <a class="bell" href="tasks.html" aria-label="Eslatmalar">♧</a>
+  <a class="profile" href="settings.html">
+   <div class="avatar" id="avatar"><span>?</span></div>
+   <div class="profile-info"><strong id="profileName">Mening profilim</strong><small>SHAXSIY HUDUDIM</small></div>
   </a>
-  <a class="module" href="habits.html">
-   <div class="emoji">🔥</div><span class="arrow">↗</span>
-   <h3>Odatlar</h3><p>Odatlar, kunlik belgilash va uzluksiz rivojlanish.</p>
-  </a>
-  <a class="module" href="productivity.html">
-   <div class="emoji">⚡</div><span class="arrow">↗</span>
-   <h3>Productivity</h3><p>Diqqat, Pomodoro va samarali ish vaqti.</p>
-  </a>
-  <a class="module" href="tasks.html">
-   <div class="emoji">🎯</div><span class="arrow">↗</span>
-   <h3>Vazifalar</h3><p>Vazifalar, ustuvorliklar va muddatlar.</p>
-  </a>
- </section>
-
- <div class="section-title">⚙️ Shaxsiy sozlamalar</div>
- <div class="quick">
-  <a href="settings.html">⚙️ Sozlamalar</a>
-  <a href="tasks.html">＋ Yangi vazifa</a>
-  <a href="habits.html">✓ Odatlarni belgilash</a>
  </div>
-</main>
-
-<footer>L I F E P L A N N E R · HAYOTINGIZ — TIZIMINGIZ</footer>
+</header>
+<main>
+<section class="welcome">
+ <div class="eyebrow">✦ SHAXSIY HAYOT BOSHQARUVI</div>
+ <h1>Assalomu alaykum,<br><span id="greetingName">do‘stim!</span> 👋</h1>
+ <p class="sub" id="today">Bugun ham o‘sish va natija kuni!</p>
+ <div class="score-card">
+  <div>
+   <div class="score-label">KUNLIK RIVOJLANISH INDEKSI</div>
+   <div class="score"><span id="score">0</span><small> / 100</small></div>
+   <div class="score-note" id="scoreText">Bugungi maqsadlaringiz sari birinchi qadamni qo‘ying.</div>
+   <div class="score-track"><div id="bar"></div></div>
+  </div>
+  <div class="ring" id="scoreRing"><strong id="ringValue">0%</strong></div>
+ </div>
+</section>
+<section class="stats">
+ <div class="stat"><small>📅 Bugungi sana</small><strong id="date">—</strong></div>
+ <div class="stat"><small>🎯 Asosiy bo‘limlar</small><strong>4 ta</strong></div>
+ <div class="stat"><small>⚡ Tizim holati</small><strong>Faol</strong></div>
+</section>
+<div class="section-title">✦ Asosiy modullar</div>
+<section class="modules">
+ <a class="module finance" href="finance.html"><div class="emoji">💰</div><h3>Moliya</h3><p>Daromad, xarajat va jamg‘arma</p><span class="arrow">↗</span></a>
+ <a class="module habits" href="habits.html"><div class="emoji">🌿</div><h3>Odatlar</h3><p>Kunlik odatlar va intizom</p><span class="arrow">↗</span></a>
+ <a class="module productivity" href="productivity.html"><div class="emoji">⚡</div><h3>Samaradorlik</h3><p>Diqqat va ish vaqti</p><span class="arrow">↗</span></a>
+ <a class="module tasks" href="tasks.html"><div class="emoji">🎯</div><h3>Vazifalar</h3><p>Rejalar va muddatlar</p><span class="arrow">↗</span></a>
+</section>
+<div class="section-title">⚙️ Tezkor boshqaruv</div>
+<div class="quick">
+ <a href="settings.html">⚙️ Sozlamalar</a><a href="tasks.html">＋ Yangi vazifa</a><a href="habits.html">✓ Odatlarni belgilash</a>
 </div>
-
+<footer>L I F E P L A N N E R · HAYOTINGIZ — TIZIMINGIZ</footer>
+</main>
+</div>
+<nav class="bottom-nav">
+ <a class="active" href="index.html"><span class="nav-icon">⌂</span>Bosh sahifa</a>
+ <a href="finance.html"><span class="nav-icon">▥</span>Moliya</a>
+ <a href="tasks.html" class="add" aria-label="Vazifa qo‘shish">＋</a>
+ <a href="habits.html"><span class="nav-icon">✓</span>Odatlar</a>
+ <a href="settings.html"><span class="nav-icon">⚙</span>Sozlamalar</a>
+</nav>
 <script>
 function updateProfile(){
  const name=localStorage.getItem("lp_name")||"Mening profilim";
  const photo=localStorage.getItem("lp_avatar");
  document.getElementById("profileName").textContent=name;
-
- const avatar=document.getElementById("avatar");
- avatar.innerHTML="";
-
- if(photo){
-  const img=document.createElement("img");
-  img.src=photo;
-  img.alt="Profil rasmi";
-  avatar.appendChild(img);
- }else{
-  const initial=document.createElement("span");
-  initial.textContent=name==="Mening profilim"?"?":name.trim()[0].toUpperCase();
-  avatar.appendChild(initial);
- }
+ document.getElementById("greetingName").textContent=name==="Mening profilim"?"do‘stim!":name+"!";
+ const avatar=document.getElementById("avatar");avatar.innerHTML="";
+ if(photo){const img=document.createElement("img");img.src=photo;img.alt="Profil rasmi";avatar.appendChild(img)}
+ else{const initial=document.createElement("span");initial.textContent=name==="Mening profilim"?"?":name.trim()[0].toUpperCase();avatar.appendChild(initial)}
 }
-
 const now=new Date();
-document.getElementById("today").textContent=
- now.toLocaleDateString("uz-UZ",{
-  weekday:"long",year:"numeric",month:"long",day:"numeric"
- });
-document.getElementById("date").textContent=
- now.toLocaleDateString("uz-UZ",{day:"2-digit",month:"short"});
-
-function applyTheme(){
- const mode=localStorage.getItem("lp_theme")||"dark";
- document.body.classList.toggle("light",mode==="light");
-}
-applyTheme();
-updateProfile();
+document.getElementById("today").textContent=now.toLocaleDateString("uz-UZ",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+document.getElementById("date").textContent=now.toLocaleDateString("uz-UZ",{day:"2-digit",month:"short"});
+function applyTheme(){document.body.classList.toggle("light",(localStorage.getItem("lp_theme")||"dark")==="light")}
+applyTheme();updateProfile();
+const score=Number(localStorage.getItem("lp_daily_score")||0);
+document.getElementById("score").textContent=score;
+document.getElementById("ringValue").textContent=score+"%";
+document.getElementById("bar").style.width=Math.min(100,score)+"%";
+document.getElementById("scoreRing").style.background=`conic-gradient(#ff8b36 0deg,#f7c84a ${score*1.8}deg,#37d7a2 ${score*3.6}deg,#ffffff20 ${score*3.6}deg)`;
+document.getElementById("scoreText").textContent=score?"Bugungi natijangiz yangilanmoqda.":"Bugungi maqsadlaringiz sari birinchi qadamni qo‘ying.";
 </script>
-</body>
-</html>
-
+</body></html>
