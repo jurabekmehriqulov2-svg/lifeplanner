@@ -4,121 +4,334 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LIFEPLANNER — Vazifalar</title>
+<meta name="theme-color" content="#11152d">
+<title>Task Manager Pro | LIFEPLANNER</title>
 <style>
-:root{--bg:#0d1422;--card:#192438;--text:#fff;--muted:#9aa8bd;--blue:#3478f6}
-body.light{--bg:#f2f5fa;--card:#fff;--text:#172033;--muted:#718096}
+:root{
+--bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
+--text:#f8f8fc;--muted:#a9aec8;--line:#343b60;
+--accent:#ff762b;--green:#36d6a0;--red:#ff647c;--yellow:#f5c45e;
+}
+body.light{
+--bg:#f3f5fa;--panel:#fff;--panel2:#edf0f7;
+--text:#19213a;--muted:#778198;--line:#e1e5ef;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:22px;background:var(--bg);color:var(--text);font-family:Arial}
+body{margin:0;background:radial-gradient(ellipse at top right,#38243d 0%,transparent 35%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1150px;margin:auto;padding:22px 17px 90px}
 header{display:flex;justify-content:space-between;align-items:center}
-.logo{color:var(--blue);font-size:22px;font-weight:bold}
-button{border:0;border-radius:11px;padding:12px;background:var(--blue);color:white;cursor:pointer}
-h1{margin-top:32px}
-.muted{color:var(--muted)}
-.card{background:var(--card);padding:18px;border-radius:16px;margin:15px 0}
-input,select{width:100%;padding:13px;margin:8px 0 14px;border-radius:10px;border:1px solid #64748b;background:var(--bg);color:var(--text)}
-form button{width:100%}
-.task{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #46546a}
-.task.done strong{text-decoration:line-through;opacity:.5}
-.task-info{flex:1;min-width:0}
-.task-info small{display:block;color:var(--muted);margin-top:6px}
-.delete{background:#e34d65;padding:9px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.back{color:var(--muted);font-size:13px;text-decoration:none}
+.icon-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px;border-radius:12px}
+h1{font-size:32px;margin:27px 0 7px}
+.sub{font-size:14px;color:var(--muted);margin-bottom:25px}
+.hero{background:linear-gradient(120deg,#292f56,#202543 65%,#493047);border:1px solid #454b70;border-radius:24px;padding:23px;margin-bottom:16px}
+.hero-top{display:flex;justify-content:space-between;gap:10px;color:#c4c9dc;font-size:12px}
+.hero-number{font-size:38px;font-weight:900;margin:15px 0 5px}
+.hero-number span{font-size:16px;color:var(--accent)}
+.progress{height:9px;background:#11152d;border-radius:20px;overflow:hidden;margin:15px 0 9px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#ff9b43,var(--accent));transition:.3s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 26px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:21px;margin-top:10px}
+.section-title{font-size:19px;font-weight:800;margin:26px 0 13px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:7px}
+.field.wide{grid-column:1/-1}
+label{font-size:12px;color:var(--muted)}
+input,select{width:100%;padding:13px;background:var(--bg);border:1px solid var(--line);border-radius:11px;color:var(--text);outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--accent)}
+.primary{background:var(--accent);border:0;color:white;border-radius:12px;padding:13px 17px;font-weight:800}
+.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:10px 13px}
+.form-actions{grid-column:1/-1;display:flex;gap:9px}
+.form-actions button{flex:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filter{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:9px 13px;font-size:12px}
+.filter.active{background:var(--accent);border-color:var(--accent);color:white}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.column{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:12px;min-width:0}
+.column-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;font-weight:800}
+.count{background:var(--panel2);padding:5px 9px;border-radius:20px;color:var(--muted)}
+.task{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:9px}
+.task:last-child{margin-bottom:0}
+.task-title{font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.task-meta{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.7}
+.priority{display:inline-block;padding:4px 7px;border-radius:6px;font-size:10px;margin-top:9px}
+.p1{background:#ff647c20;color:var(--red)}
+.p2{background:#f5c45e20;color:var(--yellow)}
+.p3{background:#36d6a020;color:var(--green)}
+.task-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.task-actions button{font-size:10px;padding:7px 9px;border-radius:8px}
+.task-actions .move{background:var(--accent);color:white;border:0}
+.task-actions .edit{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.task-actions .del{background:transparent;color:var(--red);border:1px solid #ff647c50}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:20px 5px}
+.overdue{color:var(--red)!important}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
+@media(max-width:700px){
+.board{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:420px){
+.wrap{padding:17px 12px 70px}
+h1{font-size:28px}
+.form-grid{grid-template-columns:1fr}
+.field.wide{grid-column:auto}
+.form-actions{grid-column:auto}
+.stat{padding:13px 10px}
+.stat strong{font-size:19px}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
+
 <header>
-<div class="logo">LIFEPLANNER.</div>
-<button onclick="theme()">☀️ / 🌙</button>
+<div class="logo">LIFE<span>PLANNER.</span></div>
+<div style="display:flex;gap:12px;align-items:center">
+<a class="back" href="index.html">← Bosh sahifa</a>
+<button class="icon-btn" onclick="theme()">☀️</button>
+</div>
 </header>
 
-<h1>Vazifalar 📋</h1>
-<p class="muted">Rejalashtiring. Bajarib boring. Natijaga erishing.</p>
+<h1>Task Manager 🎯</h1>
+<p class="sub">Rejalashtiring. Harakat qiling. Natijaga erishing.</p>
+
+<section class="hero">
+<div class="hero-top"><span>✦ TASK PERFORMANCE</span><span>YOUR DAILY PROGRESS</span></div>
+<div class="hero-number"><span id="done">0</span><span> / <span id="total">0</span> vazifa</span></div>
+<strong>Umumiy bajarilish</strong>
+<div class="progress"><div id="bar"></div></div>
+<div class="hero-top"><span>Vazifalar bajarilishi</span><span id="percent">0%</span></div>
+</section>
 
 <div class="stats">
-<div class="card">
-<span class="muted">Jami vazifalar</span>
-<h2 id="total">0</h2>
-</div>
-<div class="card">
-<span class="muted">Bajarilgan</span>
-<h2 id="completed">0</h2>
-</div>
+<div class="stat"><small>📋 Jami vazifalar</small><strong id="sTotal">0</strong></div>
+<div class="stat"><small>✓ Bajarilgan</small><strong id="sDone">0</strong></div>
+<div class="stat"><small>⚡ Jarayonda</small><strong id="sProgress">0</strong></div>
+<div class="stat"><small>⏰ Muddati o‘tgan</small><strong id="sLate">0</strong></div>
 </div>
 
-<form class="card" id="taskForm">
-<h3>Yangi vazifa</h3>
-<input id="title" placeholder="Vazifa nomi" required>
+<div class="section-title">＋ Yangi vazifa</div>
+<div class="card">
+<form id="taskForm">
+<div class="form-grid">
+<div class="field wide">
+<label>Vazifa nomi</label>
+<input id="title" maxlength="120" placeholder="Masalan: Nemis tilidan B2 tayyorgarlik" required>
+</div>
+<div class="field">
+<label>Muddat</label>
 <input id="date" type="date">
+</div>
+<div class="field">
+<label>Ustuvorlik</label>
 <select id="priority">
-<option value="1">Muhim</option>
-<option value="2" selected>O‘rtacha</option>
-<option value="3">Oddiy</option>
+<option value="1">🔴 Muhim</option>
+<option value="2" selected>🟡 O‘rtacha</option>
+<option value="3">🟢 Oddiy</option>
 </select>
-<button type="submit">+ Vazifa qo‘shish</button>
+</div>
+<div class="field">
+<label>Kategoriya</label>
+<select id="category">
+<option>Shaxsiy</option>
+<option>Ish</option>
+<option>Ta'lim</option>
+<option>Biznes</option>
+<option>Sog‘liq</option>
+<option>Boshqa</option>
+</select>
+</div>
+<div class="field">
+<label>Holati</label>
+<select id="status">
+<option value="todo">Rejada</option>
+<option value="progress">Jarayonda</option>
+<option value="done">Bajarildi</option>
+</select>
+</div>
+<div class="form-actions">
+<button class="primary" type="submit" id="submitBtn">＋ Vazifa qo‘shish</button>
+<button class="secondary hidden" type="button" id="cancelEdit" onclick="cancelEdit()">Bekor qilish</button>
+</div>
+</div>
 </form>
+</div>
 
-<h3>Mening rejalarim</h3>
-<div id="list"></div>
+<div class="section-title">📌 Mening loyihalarim</div>
+<div class="filters">
+<button class="filter active" data-filter="all">Barchasi</button>
+<button class="filter" data-filter="today">Bugun</button>
+<button class="filter" data-filter="late">Muddati o‘tgan</button>
+<button class="filter" data-filter="important">Muhim</button>
+<input id="search" placeholder="🔎 Qidirish..." style="flex:1;min-width:130px;padding:9px 12px" oninput="render()">
+</div>
+
+<div class="board">
+<section class="column">
+<div class="column-head"><span>📋 REJADA</span><span class="count" id="countTodo">0</span></div>
+<div id="todoList"></div>
+</section>
+<section class="column">
+<div class="column-head"><span>⚡ JARAYONDA</span><span class="count" id="countProgress">0</span></div>
+<div id="progressList"></div>
+</section>
+<section class="column">
+<div class="column-head"><span>✓ BAJARILDI</span><span class="count" id="countDone">0</span></div>
+<div id="doneList"></div>
+</section>
+</div>
+
+<footer>LIFEPLANNER · TASK MANAGER PRO</footer>
+</div>
 
 <script>
 const KEY="lp_tasks_v1";
 let tasks=JSON.parse(localStorage.getItem(KEY)||"[]");
+let filter="all";
+let editingId=null;
 
+function statusOf(t){
+if(t.status)return t.status;
+return t.done?"done":"todo";
+}
 function save(){
- localStorage.setItem(KEY,JSON.stringify(tasks));
- render();
-}
-function addTask(e){
- e.preventDefault();
- const title=document.getElementById("title").value.trim();
- if(!title)return;
- tasks.push({
-  id:crypto.randomUUID(),
-  title,
-  date:document.getElementById("date").value,
-  priority:Number(document.getElementById("priority").value),
-  done:false
- });
- e.target.reset();
- save();
-}
-function toggleTask(id){
- tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
- save();
-}
-function deleteTask(id){
- if(!confirm("Vazifa o‘chirilsinmi?"))return;
- tasks=tasks.filter(t=>t.id!==id);
- save();
-}
-function render(){
- const done=tasks.filter(t=>t.done).length;
- document.getElementById("total").textContent=tasks.length;
- document.getElementById("completed").textContent=done;
- const priority={1:"Muhim",2:"O‘rtacha",3:"Oddiy"};
- const sorted=[...tasks].sort((a,b)=>Number(a.done)-Number(b.done));
- document.getElementById("list").innerHTML=sorted.length?sorted.map(t=>`
- <div class="card task ${t.done?"done":""}">
-  <input type="checkbox" style="width:20px;height:20px;margin:0"
-   ${t.done?"checked":""} onchange="toggleTask('${t.id}')">
-  <div class="task-info">
-   <strong>${escapeHTML(t.title)}</strong>
-   <small>${t.date?"Muddat: "+t.date:"Muddat belgilanmagan"} · ${priority[t.priority]}</small>
-  </div>
-  <button class="delete" onclick="deleteTask('${t.id}')">×</button>
- </div>`).join(""):'<p class="muted">Hozircha vazifalar yo‘q.</p>';
+localStorage.setItem(KEY,JSON.stringify(tasks));
+render();
 }
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+function addTask(e){
+e.preventDefault();
+const title=document.getElementById("title").value.trim();
+if(!title)return;
+const data={
+title,
+date:document.getElementById("date").value,
+priority:Number(document.getElementById("priority").value),
+category:document.getElementById("category").value,
+status:document.getElementById("status").value
+};
+if(editingId){
+tasks=tasks.map(t=>t.id===editingId?{...t,...data,done:data.status==="done"}:t);
+}else{
+tasks.push({id:crypto.randomUUID(),...data,done:data.status==="done"});
+}
+cancelEdit();
+save();
+}
+function editTask(id){
+const t=tasks.find(x=>x.id===id);
+if(!t)return;
+editingId=id;
+document.getElementById("title").value=t.title;
+document.getElementById("date").value=t.date||"";
+document.getElementById("priority").value=String(t.priority||2);
+document.getElementById("category").value=t.category||"Shaxsiy";
+document.getElementById("status").value=statusOf(t);
+document.getElementById("submitBtn").textContent="Saqlash";
+document.getElementById("cancelEdit").classList.remove("hidden");
+document.getElementById("title").focus();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function cancelEdit(){
+editingId=null;
+document.getElementById("taskForm").reset();
+document.getElementById("submitBtn").textContent="＋ Vazifa qo‘shish";
+document.getElementById("cancelEdit").classList.add("hidden");
+}
+function moveTask(id,status){
+tasks=tasks.map(t=>t.id===id?{...t,status,done:status==="done"}:t);
+save();
+}
+function deleteTask(id){
+if(!confirm("Vazifa o‘chirilsinmi?"))return;
+tasks=tasks.filter(t=>t.id!==id);
+save();
+}
+function isLate(t){
+return t.date&&t.date<new Date().toLocaleDateString("en-CA")&&statusOf(t)!=="done";
+}
+function render(){
+const total=tasks.length;
+const completed=tasks.filter(t=>statusOf(t)==="done").length;
+const progress=tasks.filter(t=>statusOf(t)==="progress").length;
+const late=tasks.filter(isLate).length;
+const pct=total?Math.round(completed/total*100):0;
+document.getElementById("done").textContent=completed;
+document.getElementById("total").textContent=total;
+document.getElementById("percent").textContent=pct+"%";
+document.getElementById("bar").style.width=pct+"%";
+document.getElementById("sTotal").textContent=total;
+document.getElementById("sDone").textContent=completed;
+document.getElementById("sProgress").textContent=progress;
+document.getElementById("sLate").textContent=late;
+
+const q=document.getElementById("search").value.toLowerCase();
+const today=new Date().toLocaleDateString("en-CA");
+let visible=tasks.filter(t=>{
+const match=(t.title+" "+(t.category||"")).toLowerCase().includes(q);
+if(!match)return false;
+if(filter==="today")return t.date===today;
+if(filter==="late")return isLate(t);
+if(filter==="important")return Number(t.priority)===1;
+return true;
+});
+const groups={todo:[],progress:[],done:[]};
+visible.forEach(t=>groups[statusOf(t)||"todo"].push(t));
+Object.keys(groups).forEach(k=>groups[k].sort((a,b)=>{
+return Number(statusOf(a)==="done")-Number(statusOf(b)==="done")||
+Number(a.priority||2)-Number(b.priority||2);
+}));
+const priority={1:"Muhim",2:"O‘rtacha",3:"Oddiy"};
+function card(t){
+const st=statusOf(t);
+const next=st==="todo"?"progress":st==="progress"?"done":"todo";
+const nextLabel=st==="todo"?"Boshlash":st==="progress"?"Bajarildi":"Qaytarish";
+return `<article class="task">
+<div class="task-title">${escapeHTML(t.title)}</div>
+<div class="task-meta">
+${escapeHTML(t.category||"Shaxsiy")} · ${t.date?"Muddat: "+escapeHTML(t.date):"Muddat yo‘q"}
+${isLate(t)?'<br><span class="overdue">⚠ Muddat o‘tgan</span>':""}
+</div>
+<span class="priority p${t.priority||2}">${priority[t.priority]||"O‘rtacha"}</span>
+<div class="task-actions">
+<button class="move" onclick="moveTask('${t.id}','${next}')">${nextLabel}</button>
+<button class="edit" onclick="editTask('${t.id}')">✎</button>
+<button class="del" onclick="deleteTask('${t.id}')">×</button>
+</div>
+</article>`;
+}
+["todo","progress","done"].forEach(k=>{
+const el=document.getElementById(k==="todo"?"todoList":k==="progress"?"progressList":"doneList");
+el.innerHTML=groups[k].length?groups[k].map(card).join(""):'<div class="empty">Hozircha yo‘q</div>';
+});
+document.getElementById("countTodo").textContent=groups.todo.length;
+document.getElementById("countProgress").textContent=groups.progress.length;
+document.getElementById("countDone").textContent=groups.done.length;
+}
+document.getElementById("taskForm").addEventListener("submit",addTask);
+document.querySelectorAll(".filter").forEach(btn=>{
+btn.addEventListener("click",()=>{
+filter=btn.dataset.filter;
+document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===btn));
+render();
+});
+});
 function theme(){
- document.body.classList.toggle("light");
- localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
+document.body.classList.toggle("light");
+localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
 }
 if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
-document.getElementById("taskForm").addEventListener("submit",addTask);
 render();
 </script>
 </body>
 </html>
+
