@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFEPLANNER — Odatlar</title>
+<style>
+:root{--bg:#0d1422;--card:#192438;--text:#fff;--muted:#9aa8bd;--blue:#3478f6}
+body.light{--bg:#f2f5fa;--card:#fff;--text:#172033;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:var(--bg);color:var(--text);font-family:Arial}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--blue);font-size:22px;font-weight:bold}
+button{border:0;border-radius:11px;padding:12px;background:var(--blue);color:white;cursor:pointer}
+h1{margin-top:32px}
+.muted{color:var(--muted)}
+.card{background:var(--card);padding:18px;border-radius:16px;margin:15px 0}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #64748b;background:var(--bg);color:var(--text);margin:10px 0}
+.progress{height:9px;background:#39465a;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:var(--blue);width:0}
+.habit{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.habit.done{opacity:.6}
+.habit.done strong{text-decoration:line-through}
+.remove{background:#e34d65;padding:8px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">LIFEPLANNER.</div>
+<button onclick="theme()">☀️ / 🌙</button>
+</header>
+
+<h1>Odatlar 🎯</h1>
+<p class="muted">Har kuni kichik qadamlar bilan rivojlaning.</p>
+
+<div class="card">
+<p class="muted">Bugungi natija</p>
+<h2 id="score">0 / 0</h2>
+<div class="progress"><div id="bar"></div></div>
+<p class="muted" id="percent">0% bajarildi</p>
+</div>
+
+<div class="card">
+<h3>Yangi odat qo‘shish</h3>
+<input id="habitInput" placeholder="Masalan: 30 daqiqa kitob o‘qish">
+<button onclick="addHabit()">+ Odat qo‘shish</button>
+</div>
+
+<h3>Bugungi odatlar</h3>
+<div id="habits"></div>
+
+<script>
+const KEY="lp_habits_v1";
+const DONE="lp_habits_done_v1";
+let habits=JSON.parse(localStorage.getItem(KEY)||"[]");
+let done=JSON.parse(localStorage.getItem(DONE)||"{}");
+
+function today(){
+ return new Date().toISOString().slice(0,10);
+}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(habits));
+ localStorage.setItem(DONE,JSON.stringify(done));
+ render();
+}
+function addHabit(){
+ const input=document.getElementById("habitInput");
+ const title=input.value.trim();
+ if(!title)return;
+ habits.push({id:Date.now().toString(),title});
+ input.value="";
+ save();
+}
+function toggle(id){
+ const day=today();
+ done[day]=done[day]||[];
+ if(done[day].includes(id)){
+  done[day]=done[day].filter(x=>x!==id);
+ }else{
+  done[day].push(id);
+ }
+ save();
+}
+function removeHabit(id){
+ if(!confirm("Odatni o‘chirasizmi?"))return;
+ habits=habits.filter(h=>h.id!==id);
+ Object.keys(done).forEach(d=>done[d]=done[d].filter(x=>x!==id));
+ save();
+}
+function render(){
+ const completed=done[today()]||[];
+ document.getElementById("score").textContent=completed.length+" / "+habits.length;
+ const percent=habits.length?Math.round(completed.length/habits.length*100):0;
+ document.getElementById("percent").textContent=percent+"% bajarildi";
+ document.getElementById("bar").style.width=percent+"%";
+
+ document.getElementById("habits").innerHTML=habits.length?habits.map(h=>{
+ const isDone=completed.includes(h.id);
+ return `<div class="card habit ${isDone?"done":""}">
+ <div><strong>${escapeHTML(h.title)}</strong><p class="muted">${isDone?"Bajarildi ✓":"Bugun bajarilmagan"}</p></div>
+ <div>
+ <button onclick="toggle('${h.id}')">${isDone?"↩":"✓"}</button>
+ <button class="remove" onclick="removeHabit('${h.id}')">×</button>
+ </div>
+ </div>`;
+ }).join(""):'<p class="muted">Hozircha odatlar qo‘shilmagan.</p>';
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function theme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
+}
+if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
+render();
+</script>
+</body>
+</html>
