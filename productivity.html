@@ -4,112 +4,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LIFEPLANNER — Produktivlik</title>
+<meta name="theme-color" content="#11152d">
+<title>Productivity Pro | LIFEPLANNER</title>
 <style>
-:root{--bg:#0d1422;--card:#192438;--text:#fff;--muted:#9aa8bd;--blue:#3478f6}
-body.light{--bg:#f2f5fa;--card:#fff;--text:#172033;--muted:#718096}
+:root{
+--bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
+--text:#f8f8fc;--muted:#a9aec8;--line:#343b60;
+--accent:#ff762b;--green:#36d6a0;
+}
+body.light{
+--bg:#f3f5fa;--panel:#fff;--panel2:#edf0f7;
+--text:#19213a;--muted:#778198;--line:#e1e5ef;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:22px;background:var(--bg);color:var(--text);font-family:Arial}
+body{
+margin:0;background:radial-gradient(ellipse at top right,#38243d 0%,transparent 35%),var(--bg);
+color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+transition:.2s
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1000px;margin:auto;padding:22px 17px 85px}
 header{display:flex;justify-content:space-between;align-items:center}
-.logo{color:var(--blue);font-size:22px;font-weight:bold}
-button{border:0;border-radius:12px;padding:13px;background:var(--blue);color:white;cursor:pointer}
-h1{margin-top:32px}
-.muted{color:var(--muted)}
-.card{background:var(--card);padding:20px;border-radius:18px;margin:16px 0}
-.timer{text-align:center;font-size:64px;font-weight:bold;margin:25px 0;color:var(--blue)}
-.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.controls button{min-width:100px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #64748b;background:var(--bg);color:var(--text);margin:10px 0}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.back{color:var(--muted);text-decoration:none;font-size:13px}
+.icon-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px;border-radius:12px}
+h1{font-size:32px;margin:27px 0 7px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:25px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:21px;padding:20px;margin-bottom:15px}
+.focus-card{
+background:linear-gradient(135deg,#292f56,#202543 65%,#493047);
+border:1px solid #454b70;border-radius:25px;padding:24px;text-align:center;
+}
+.kicker{color:#c4c9dc;font-size:12px;letter-spacing:1px}
+.modes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+.mode{padding:10px 15px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff0c;color:#e4e5f1}
+.mode.active{background:var(--accent);border-color:var(--accent);color:white}
+.clock{width:230px;height:230px;max-width:75vw;max-height:75vw;margin:12px auto;position:relative;display:grid;place-items:center}
+svg{width:100%;height:100%;transform:rotate(-90deg)}
+.track{fill:none;stroke:#ffffff17;stroke-width:9}
+.ring{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;stroke-dasharray:565.5;stroke-dashoffset:0;transition:stroke-dashoffset .5s}
+.clock-content{position:absolute;text-align:center}
+.timer{font-size:47px;font-weight:900;letter-spacing:1px}
+.clock-label{color:#c4c9dc;font-size:12px;margin-top:5px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0 13px}
+.controls button{min-width:105px;padding:13px 17px;border-radius:13px;font-weight:750}
+.primary{background:var(--accent);border:0;color:white}
+.secondary{background:#ffffff12;border:1px solid #ffffff35;color:white}
+.status{font-size:13px;color:#c4c9dc}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0 26px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:21px;margin-top:10px}
+.section-title{font-size:19px;font-weight:800;margin:27px 0 13px}
+.field{display:grid;gap:8px;margin:12px 0}
+label{font-size:12px;color:var(--muted)}
+input{width:100%;padding:14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;outline:none}
+input:focus{border-color:var(--accent)}
+.goal-row{display:flex;gap:9px}
+.goal-row button{padding:0 16px;border:0;border-radius:12px;background:var(--accent);color:white;font-weight:800}
+.goal-text{font-size:13px;color:var(--muted);margin-top:13px}
+.history{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+.history:last-child{border:0}
+.history small{display:block;color:var(--muted);margin-top:5px}
+.history strong{color:var(--green)}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+@media(max-width:430px){
+.wrap{padding:17px 12px 70px}h1{font-size:28px}
+.stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:17px}
+.timer{font-size:40px}.goal-row{flex-direction:column}.goal-row button{padding:13px}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-<div class="logo">LIFEPLANNER.</div>
-<button onclick="theme()">☀️ / 🌙</button>
+<div class="logo">LIFE<span>PLANNER.</span></div>
+<div style="display:flex;gap:12px;align-items:center">
+<a href="index.html" class="back">← Bosh sahifa</a>
+<button class="icon-btn" onclick="theme()">☀️</button>
+</div>
 </header>
 
-<h1>Produktivlik ⚡</h1>
-<p class="muted">Vaqtingizni boshqaring, maqsadlaringizga yaqinlashing.</p>
+<h1>Productivity Pro ⚡</h1>
+<p class="sub">Chuqur diqqat. Kuchli natija. Yaxshi hayot.</p>
 
-<div class="card">
-<p class="muted" style="text-align:center">Pomodoro fokus taymeri</p>
+<section class="focus-card">
+<div class="kicker">✦ DEEP WORK SESSION</div>
+<div class="modes">
+<button class="mode active" onclick="setMode(25,5,this)">25 / 5</button>
+<button class="mode" onclick="setMode(50,10,this)">50 / 10</button>
+<button class="mode" onclick="setMode(90,15,this)">90 / 15</button>
+</div>
+<div class="clock">
+<svg viewBox="0 0 200 200">
+<circle class="track" cx="100" cy="100" r="90"/>
+<circle class="ring" id="ring" cx="100" cy="100" r="90"/>
+</svg>
+<div class="clock-content">
 <div class="timer" id="timer">25:00</div>
+<div class="clock-label" id="modeLabel">FOCUS TIME</div>
+</div>
+</div>
 <div class="controls">
-<button onclick="start()">Boshlash</button>
-<button onclick="pause()">Pauza</button>
-<button onclick="reset()">Qayta</button>
+<button class="primary" id="startBtn" onclick="start()">▶ Boshlash</button>
+<button class="secondary" onclick="pause()">Ⅱ Pauza</button>
+<button class="secondary" onclick="reset()">↻ Qayta</button>
 </div>
-<p class="muted" id="status" style="text-align:center">Ishga tayyor</p>
+<div class="status" id="status">Fokusga tayyormisiz?</div>
+</section>
+
+<div class="stats">
+<div class="stat"><small>⚡ Sessiyalar</small><strong id="sessions">0</strong></div>
+<div class="stat"><small>⏱ Fokus vaqti</small><strong id="minutes">0 min</strong></div>
+<div class="stat"><small>🎯 Bugungi natija</small><strong id="todaySessions">0</strong></div>
 </div>
 
+<div class="section-title">🎯 Fokus maqsadi</div>
 <div class="card">
-<h3>Fokus maqsadi</h3>
-<input id="goal" placeholder="Masalan: Nemis tilini o‘rganish">
-<button onclick="saveGoal()">Maqsadni saqlash</button>
-<p id="savedGoal" class="muted"></p>
+<div class="field">
+<label>Bugungi asosiy maqsadingiz</label>
+<div class="goal-row">
+<input id="goal" maxlength="100" placeholder="Masalan: Nemis tilini B2 darajaga olib chiqish">
+<button onclick="saveGoal()">Saqlash</button>
+</div>
+</div>
+<div class="goal-text" id="savedGoal">Hozircha maqsad belgilanmagan.</div>
 </div>
 
+<div class="section-title">📊 Fokus tarixi</div>
 <div class="card">
-<h3>Bugungi statistika</h3>
-<h2 id="sessions">0 ta fokus sessiyasi</h2>
-<p class="muted" id="minutes">0 daqiqa fokus</p>
+<div id="history"></div>
+</div>
+
+<footer>LIFEPLANNER · PRODUCTIVITY PRO</footer>
 </div>
 
 <script>
-let duration=25*60;
-let remaining=duration;
-let interval=null;
-let sessions=Number(localStorage.getItem("lp_focus_sessions")||0);
-let totalMinutes=Number(localStorage.getItem("lp_focus_minutes")||0);
+const SESSIONS_KEY="lp_focus_sessions";
+const MINUTES_KEY="lp_focus_minutes";
+const HISTORY_KEY="lp_focus_history";
+let focusMinutes=25,breakMinutes=5;
+let duration=focusMinutes*60,remaining=duration;
+let interval=null,mode="focus",endAt=null;
+let sessions=Number(localStorage.getItem(SESSIONS_KEY)||0);
+let totalMinutes=Number(localStorage.getItem(MINUTES_KEY)||0);
+let history=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
 
+function formatTime(n){
+return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+}
 function display(){
- const m=Math.floor(remaining/60);
- const s=remaining%60;
- document.getElementById("timer").textContent=
- String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+document.getElementById("timer").textContent=formatTime(remaining);
+const ratio=duration?remaining/duration:1;
+document.getElementById("ring").style.strokeDashoffset=565.5*(1-ratio);
+}
+function setMode(f,b,btn){
+pause();focusMinutes=f;breakMinutes=b;mode="focus";
+duration=f*60;remaining=duration;
+document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+document.getElementById("modeLabel").textContent="FOCUS TIME";
+document.getElementById("status").textContent="Yangi fokus sessiyasiga tayyor";
+display();
 }
 function start(){
- if(interval)return;
- document.getElementById("status").textContent="Fokus davom etmoqda...";
- interval=setInterval(()=>{
-  remaining--;
-  display();
-  if(remaining<=0){
-   clearInterval(interval);interval=null;
-   sessions++;totalMinutes+=25;
-   localStorage.setItem("lp_focus_sessions",sessions);
-   localStorage.setItem("lp_focus_minutes",totalMinutes);
-   document.getElementById("status").textContent="Ajoyib! Fokus sessiyasi tugadi 🎉";
-   renderStats();
-   alert("25 daqiqa fokus yakunlandi. Dam olish vaqti!");
-  }
- },1000);
+if(interval)return;
+if(remaining<=0)remaining=duration;
+endAt=Date.now()+remaining*1000;
+document.getElementById("status").textContent=mode==="focus"?"Fokus davom etmoqda...":"Dam olish vaqti...";
+document.getElementById("startBtn").textContent="▶ Davom etish";
+interval=setInterval(()=>{
+remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+display();
+if(remaining<=0)finish();
+},250);
 }
 function pause(){
- clearInterval(interval);interval=null;
- document.getElementById("status").textContent="Pauza";
+if(interval){
+clearInterval(interval);interval=null;
+remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+document.getElementById("status").textContent="Pauza qilindi";
+document.getElementById("startBtn").textContent="▶ Davom etish";
+display();
+}
 }
 function reset(){
- pause();remaining=duration;display();
- document.getElementById("status").textContent="Qayta boshlashga tayyor";
+pause();mode="focus";duration=focusMinutes*60;remaining=duration;
+document.getElementById("modeLabel").textContent="FOCUS TIME";
+document.getElementById("status").textContent="Qayta boshlashga tayyor";
+document.getElementById("startBtn").textContent="▶ Boshlash";
+display();
+}
+function finish(){
+clearInterval(interval);interval=null;
+if(mode==="focus"){
+sessions++;totalMinutes+=focusMinutes;
+history.unshift({date:new Date().toISOString(),minutes:focusMinutes});
+history=history.slice(0,50);
+localStorage.setItem(SESSIONS_KEY,sessions);
+localStorage.setItem(MINUTES_KEY,totalMinutes);
+localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
+document.getElementById("status").textContent="Ajoyib! Fokus sessiyasi tugadi 🎉";
+alert("Fokus tugadi! Endi dam olish vaqti.");
+mode="break";duration=breakMinutes*60;remaining=duration;
+document.getElementById("modeLabel").textContent="BREAK TIME";
+}else{
+mode="focus";duration=focusMinutes*60;remaining=duration;
+document.getElementById("modeLabel").textContent="FOCUS TIME";
+document.getElementById("status").textContent="Dam olish tugadi. Yangi fokusga tayyor!";
+alert("Tanaffus tugadi. Yangi fokus sessiyasini boshlang!");
+}
+document.getElementById("startBtn").textContent="▶ Boshlash";
+display();renderStats();
 }
 function renderStats(){
- document.getElementById("sessions").textContent=sessions+" ta fokus sessiyasi";
- document.getElementById("minutes").textContent=totalMinutes+" daqiqa fokus";
+document.getElementById("sessions").textContent=sessions;
+document.getElementById("minutes").textContent=totalMinutes+" min";
+const key=new Date().toLocaleDateString();
+document.getElementById("todaySessions").textContent=history.filter(x=>new Date(x.date).toLocaleDateString()===key).length;
+const el=document.getElementById("history");
+el.innerHTML=history.length?history.slice(0,10).map(x=>`
+<div class="history">
+<div>⚡ Fokus sessiyasi<small>${new Date(x.date).toLocaleString("uz-UZ")}</small></div>
+<strong>${x.minutes} daqiqa</strong>
+</div>`).join(""):'<div class="empty">Hozircha fokus tarixi yo‘q.</div>';
 }
 function saveGoal(){
- const value=document.getElementById("goal").value.trim();
- if(!value)return;
- localStorage.setItem("lp_focus_goal",value);
- document.getElementById("savedGoal").textContent="Maqsad: "+value;
+const v=document.getElementById("goal").value.trim();
+if(!v)return;
+localStorage.setItem("lp_focus_goal",v);
+showGoal(v);
+}
+function showGoal(v){
+document.getElementById("savedGoal").textContent="✦ "+v;
+document.getElementById("goal").value=v;
 }
 function theme(){
- document.body.classList.toggle("light");
- localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
+document.body.classList.toggle("light");
+localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
 }
 if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
 const goal=localStorage.getItem("lp_focus_goal");
-if(goal)document.getElementById("savedGoal").textContent="Maqsad: "+goal;
+if(goal)showGoal(goal);
 display();renderStats();
 </script>
 </body>
