@@ -7,18 +7,49 @@
 <meta name="theme-color" content="#11152d">
 <title>LIFEPLANNER — Your Life, Your System</title>
 <style>
-:root{--bg:#11152d;--panel:#1c2140;--panel2:#252b4d;--orange:#ff762b;--text:#f8f8fc;--muted:#a9aec8;--line:#343b60}
+:root{
+ --bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
+ --orange:#ff762b;--text:#f8f8fc;--muted:#a9aec8;--line:#343b60;
+}
+body.light{
+ --bg:#f3f5fa;--panel:#fff;--panel2:#edf0f7;
+ --text:#172033;--muted:#718096;--line:#dce1ec;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top right,#33233c 0%,transparent 38%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{
+ margin:0;background:radial-gradient(ellipse at top right,#33233c 0%,transparent 38%),var(--bg);
+ color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ transition:background .25s,color .25s;
+}
 .wrap{max-width:1120px;margin:auto;padding:24px 20px 100px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:35px}
 .logo{font-size:21px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--orange)}
-.profile{background:var(--panel);padding:10px 15px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:13px}
+.profile{
+ display:flex;align-items:center;gap:10px;
+ background:var(--panel);padding:7px 13px 7px 7px;
+ border:1px solid var(--line);border-radius:30px;
+ color:var(--text);font-size:13px;text-decoration:none;
+}
+.avatar{
+ width:39px;height:39px;border-radius:50%;overflow:hidden;
+ background:var(--panel2);border:2px solid var(--orange);
+ display:flex;align-items:center;justify-content:center;
+ color:var(--orange);font-weight:900;font-size:17px;flex-shrink:0;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-info{display:flex;flex-direction:column;gap:3px}
+.profile-info strong{font-size:13px}
+.profile-info small{font-size:10px;color:var(--muted)}
 h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 10px}
 h1 span{color:var(--orange)}
 .sub{color:var(--muted);margin-bottom:28px}
-.hero{background:linear-gradient(120deg,#272d51,#1c2140 65%,#402b43);border:1px solid #41476a;border-radius:25px;padding:25px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero{
+ background:linear-gradient(120deg,#272d51,#1c2140 65%,#402b43);
+ border:1px solid #41476a;border-radius:25px;padding:25px;
+ margin-bottom:20px;position:relative;overflow:hidden;
+}
+body.light .hero{background:linear-gradient(120deg,#fff0e7,#fff,#f5eafa);border-color:#f0d4c4}
 .hero:after{content:"✦";position:absolute;right:25px;top:10px;font-size:100px;color:#ffffff0b}
 .hero-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}
 .score{font-size:54px;font-weight:850;margin:17px 0 5px}
@@ -26,7 +57,7 @@ h1 span{color:var(--orange)}
 .progress{height:9px;background:#10152d;border-radius:20px;overflow:hidden;margin:17px 0 10px}
 .progress div{height:100%;width:0;background:linear-gradient(90deg,#ff9a43,var(--orange));border-radius:20px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
-.stat,.module,.section-card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px}
+.stat,.module{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px}
 .stat small{color:var(--muted);display:block;margin-bottom:9px}
 .stat strong{font-size:23px}
 .section-title{font-size:20px;font-weight:800;margin:28px 0 15px}
@@ -42,73 +73,120 @@ h1 span{color:var(--orange)}
 .quick a{color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);padding:12px 16px;border-radius:14px;font-size:13px}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:45px}
 @media(min-width:750px){.modules{grid-template-columns:repeat(4,1fr)}.hero{padding:34px}.module{min-height:175px}}
-@media(max-width:430px){.wrap{padding:19px 14px 90px}.stats{gap:8px}.stat{padding:13px 10px}.stat strong{font-size:19px}.stat small{font-size:11px}.profile{font-size:11px}}
+@media(max-width:430px){
+ .wrap{padding:19px 14px 90px}.stats{gap:8px}
+ .stat{padding:13px 10px}.stat strong{font-size:19px}
+ .stat small{font-size:11px}.profile-info small{display:none}
+ .profile{padding-right:9px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="logo">LIFE<span>PLANNER.</span></div>
-  <div class="profile">✦ MY PERSONAL SPACE</div>
+ <div class="logo">LIFE<span>PLANNER.</span></div>
+
+ <a class="profile" href="settings.html">
+  <div class="avatar" id="avatar">
+   <span id="initial">?</span>
+  </div>
+  <div class="profile-info">
+   <strong id="profileName">My Profile</strong>
+   <small>✦ MY PERSONAL SPACE</small>
+  </div>
+ </a>
 </header>
 
 <main>
-  <h1>Hayotingizni<br><span>boshqarishni boshlang.</span></h1>
-  <p class="sub" id="today">Bugun — yangi imkoniyatlar kuni.</p>
+ <h1>Hayotingizni<br><span>boshqarishni boshlang.</span></h1>
+ <p class="sub" id="today">Bugun — yangi imkoniyatlar kuni.</p>
 
-  <section class="hero">
-    <div class="hero-top">
-      <span>✦ YOUR DAILY PERFORMANCE</span>
-      <span>LIVE OVERVIEW</span>
-    </div>
-    <div class="score"><span id="score">0</span><span>/100</span></div>
-    <strong>Kunlik Life Score</strong>
-    <div class="progress"><div id="bar"></div></div>
-    <div class="hero-top">
-      <span>Bugungi rivojlanish</span>
-      <span id="scoreText">Boshlash vaqti!</span>
-    </div>
-  </section>
-
-  <section class="stats">
-    <div class="stat"><small>📅 Bugungi sana</small><strong id="date">—</strong></div>
-    <div class="stat"><small>🎯 Maqsadlar</small><strong>4 modul</strong></div>
-    <div class="stat"><small>⚡ Tizim</small><strong>Active</strong></div>
-  </section>
-
-  <div class="section-title">✦ Shaxsiy boshqaruv markazi</div>
-  <section class="modules">
-    <a class="module" href="finance.html">
-      <div class="emoji">💰</div><span class="arrow">↗</span>
-      <h3>Finance Pro</h3><p>Daromad, xarajat, qarz va jamg‘arma nazorati.</p>
-    </a>
-    <a class="module" href="habits.html">
-      <div class="emoji">🔥</div><span class="arrow">↗</span>
-      <h3>Habit Master</h3><p>Odatlar, kunlik belgilash va uzluksiz rivojlanish.</p>
-    </a>
-    <a class="module" href="productivity.html">
-      <div class="emoji">⚡</div><span class="arrow">↗</span>
-      <h3>Productivity</h3><p>Diqqat, Pomodoro va samarali ish vaqti.</p>
-    </a>
-    <a class="module" href="tasks.html">
-      <div class="emoji">🎯</div><span class="arrow">↗</span>
-      <h3>Task Manager</h3><p>Vazifalar, ustuvorliklar va muddatlar.</p>
-    </a>
-  </section>
-
-  <div class="section-title">⚙️ Shaxsiy sozlamalar</div>
-  <div class="quick">
-    <a href="settings.html">⚙️ Settings</a>
-    <a href="tasks.html">＋ Yangi vazifa</a>
-    <a href="habits.html">✓ Odatlarni belgilash</a>
+ <section class="hero">
+  <div class="hero-top">
+   <span>✦ YOUR DAILY PERFORMANCE</span>
+   <span>LIVE OVERVIEW</span>
   </div>
+  <div class="score"><span id="score">0</span><span>/100</span></div>
+  <strong>Kunlik Life Score</strong>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="hero-top">
+   <span>Bugungi rivojlanish</span>
+   <span id="scoreText">Boshlash vaqti!</span>
+  </div>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><small>📅 Bugungi sana</small><strong id="date">—</strong></div>
+  <div class="stat"><small>🎯 Maqsadlar</small><strong>4 modul</strong></div>
+  <div class="stat"><small>⚡ Tizim</small><strong>Active</strong></div>
+ </section>
+
+ <div class="section-title">✦ Shaxsiy boshqaruv markazi</div>
+ <section class="modules">
+  <a class="module" href="finance.html">
+   <div class="emoji">💰</div><span class="arrow">↗</span>
+   <h3>Finance Pro</h3><p>Daromad, xarajat, qarz va jamg‘arma nazorati.</p>
+  </a>
+  <a class="module" href="habits.html">
+   <div class="emoji">🔥</div><span class="arrow">↗</span>
+   <h3>Habit Master</h3><p>Odatlar, kunlik belgilash va uzluksiz rivojlanish.</p>
+  </a>
+  <a class="module" href="productivity.html">
+   <div class="emoji">⚡</div><span class="arrow">↗</span>
+   <h3>Productivity</h3><p>Diqqat, Pomodoro va samarali ish vaqti.</p>
+  </a>
+  <a class="module" href="tasks.html">
+   <div class="emoji">🎯</div><span class="arrow">↗</span>
+   <h3>Task Manager</h3><p>Vazifalar, ustuvorliklar va muddatlar.</p>
+  </a>
+ </section>
+
+ <div class="section-title">⚙️ Shaxsiy sozlamalar</div>
+ <div class="quick">
+  <a href="settings.html">⚙️ Settings</a>
+  <a href="tasks.html">＋ Yangi vazifa</a>
+  <a href="habits.html">✓ Odatlarni belgilash</a>
+ </div>
 </main>
-<footer> L I F E P L A N N E R · YOUR LIFE, YOUR SYSTEM </footer>
+
+<footer>L I F E P L A N N E R · YOUR LIFE, YOUR SYSTEM</footer>
 </div>
+
 <script>
+function updateProfile(){
+ const name=localStorage.getItem("lp_name")||"My Profile";
+ const photo=localStorage.getItem("lp_avatar");
+ document.getElementById("profileName").textContent=name;
+
+ const avatar=document.getElementById("avatar");
+ avatar.innerHTML="";
+
+ if(photo){
+  const img=document.createElement("img");
+  img.src=photo;
+  img.alt="Profil rasmi";
+  avatar.appendChild(img);
+ }else{
+  const initial=document.createElement("span");
+  initial.textContent=name==="My Profile"?"?":name.trim()[0].toUpperCase();
+  avatar.appendChild(initial);
+ }
+}
+
 const now=new Date();
-document.getElementById("today").textContent=now.toLocaleDateString("uz-UZ",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-document.getElementById("date").textContent=now.toLocaleDateString("uz-UZ",{day:"2-digit",month:"short"});
+document.getElementById("today").textContent=
+ now.toLocaleDateString("uz-UZ",{
+  weekday:"long",year:"numeric",month:"long",day:"numeric"
+ });
+document.getElementById("date").textContent=
+ now.toLocaleDateString("uz-UZ",{day:"2-digit",month:"short"});
+
+function applyTheme(){
+ const mode=localStorage.getItem("lp_theme")||"dark";
+ document.body.classList.toggle("light",mode==="light");
+}
+applyTheme();
+updateProfile();
 </script>
 </body>
 </html>
