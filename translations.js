@@ -29,7 +29,7 @@ const translations = {
     habits: "Habits",
     productivity: "Productivity",
     tasks: "Tasks",
-    settings: "Settings",
+    settings: "Sozlamalar",
     welcome: "Manage your life",
     save: "Save",
     add: "Add",

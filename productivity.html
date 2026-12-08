@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11152d">
-<title>Productivity Pro | LIFEPLANNER</title>
+<title>Samaradorlik | LIFEPLANNER</title>
 <style>
 :root{
 --bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
@@ -83,16 +83,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
 <header>
 <div class="logo">LIFE<span>PLANNER.</span></div>
 <div style="display:flex;gap:12px;align-items:center">
-<a href="index.html" class="back">← Bosh sahifa</a>
+<a href="index.html" class="back" onclick="return goBack(event)">← Orqaga</a>
 <button class="icon-btn" onclick="theme()">☀️</button>
 </div>
 </header>
 
-<h1>Productivity Pro ⚡</h1>
+<h1>Samaradorlik ⚡</h1>
 <p class="sub">Chuqur diqqat. Kuchli natija. Yaxshi hayot.</p>
 
 <section class="focus-card">
-<div class="kicker">✦ DEEP WORK SESSION</div>
+<div class="kicker">✦ CHUQUR DIQQAT MASHG‘ULOTI</div>
 <div class="modes">
 <button class="mode active" onclick="setMode(25,5,this)">25 / 5</button>
 <button class="mode" onclick="setMode(50,10,this)">50 / 10</button>
@@ -105,24 +105,24 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
 </svg>
 <div class="clock-content">
 <div class="timer" id="timer">25:00</div>
-<div class="clock-label" id="modeLabel">FOCUS TIME</div>
+<div class="clock-label" id="modeLabel">DIQQAT VAQTI</div>
 </div>
 </div>
 <div class="controls">
 <button class="primary" id="startBtn" onclick="start()">▶ Boshlash</button>
-<button class="secondary" onclick="pause()">Ⅱ Pauza</button>
+<button class="secondary" onclick="pause()">Ⅱ To‘xtatib turish</button>
 <button class="secondary" onclick="reset()">↻ Qayta</button>
 </div>
-<div class="status" id="status">Fokusga tayyormisiz?</div>
+<div class="status" id="status">Diqqatni jamlashga tayyormisiz?</div>
 </section>
 
 <div class="stats">
 <div class="stat"><small>⚡ Sessiyalar</small><strong id="sessions">0</strong></div>
-<div class="stat"><small>⏱ Fokus vaqti</small><strong id="minutes">0 min</strong></div>
+<div class="stat"><small>⏱ Diqqat vaqti</small><strong id="minutes">0 daqiqa</strong></div>
 <div class="stat"><small>🎯 Bugungi natija</small><strong id="todaySessions">0</strong></div>
 </div>
 
-<div class="section-title">🎯 Fokus maqsadi</div>
+<div class="section-title">🎯 Diqqat maqsadi</div>
 <div class="card">
 <div class="field">
 <label>Bugungi asosiy maqsadingiz</label>
@@ -134,12 +134,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
 <div class="goal-text" id="savedGoal">Hozircha maqsad belgilanmagan.</div>
 </div>
 
-<div class="section-title">📊 Fokus tarixi</div>
+<div class="section-title">📊 Diqqat mashg‘ulotlari tarixi</div>
 <div class="card">
 <div id="history"></div>
 </div>
 
-<footer>LIFEPLANNER · PRODUCTIVITY PRO</footer>
+<footer>LIFEPLANNER · SAMARADORLIK</footer>
 </div>
 
 <script>
@@ -166,7 +166,7 @@ pause();focusMinutes=f;breakMinutes=b;mode="focus";
 duration=f*60;remaining=duration;
 document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));
 btn.classList.add("active");
-document.getElementById("modeLabel").textContent="FOCUS TIME";
+document.getElementById("modeLabel").textContent="DIQQAT VAQTI";
 document.getElementById("status").textContent="Yangi fokus sessiyasiga tayyor";
 display();
 }
@@ -174,7 +174,7 @@ function start(){
 if(interval)return;
 if(remaining<=0)remaining=duration;
 endAt=Date.now()+remaining*1000;
-document.getElementById("status").textContent=mode==="focus"?"Fokus davom etmoqda...":"Dam olish vaqti...";
+document.getElementById("status").textContent=mode==="focus"?"Diqqat bilan ishlash davom etmoqda...":"Tanaffus vaqti...";
 document.getElementById("startBtn").textContent="▶ Davom etish";
 interval=setInterval(()=>{
 remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
@@ -186,14 +186,14 @@ function pause(){
 if(interval){
 clearInterval(interval);interval=null;
 remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
-document.getElementById("status").textContent="Pauza qilindi";
+document.getElementById("status").textContent="To‘xtatib turish qilindi";
 document.getElementById("startBtn").textContent="▶ Davom etish";
 display();
 }
 }
 function reset(){
 pause();mode="focus";duration=focusMinutes*60;remaining=duration;
-document.getElementById("modeLabel").textContent="FOCUS TIME";
+document.getElementById("modeLabel").textContent="DIQQAT VAQTI";
 document.getElementById("status").textContent="Qayta boshlashga tayyor";
 document.getElementById("startBtn").textContent="▶ Boshlash";
 display();
@@ -207,22 +207,22 @@ history=history.slice(0,50);
 localStorage.setItem(SESSIONS_KEY,sessions);
 localStorage.setItem(MINUTES_KEY,totalMinutes);
 localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
-document.getElementById("status").textContent="Ajoyib! Fokus sessiyasi tugadi 🎉";
-alert("Fokus tugadi! Endi dam olish vaqti.");
+document.getElementById("status").textContent="Ajoyib! Diqqat mashg‘uloti tugadi 🎉";
+alert("Diqqat mashg‘uloti tugadi! Endi dam olish vaqti.");
 mode="break";duration=breakMinutes*60;remaining=duration;
-document.getElementById("modeLabel").textContent="BREAK TIME";
+document.getElementById("modeLabel").textContent="TANAFFUS VAQTI";
 }else{
 mode="focus";duration=focusMinutes*60;remaining=duration;
-document.getElementById("modeLabel").textContent="FOCUS TIME";
+document.getElementById("modeLabel").textContent="DIQQAT VAQTI";
 document.getElementById("status").textContent="Dam olish tugadi. Yangi fokusga tayyor!";
-alert("Tanaffus tugadi. Yangi fokus sessiyasini boshlang!");
+alert("Tanaffus tugadi. Yangi mashg‘ulotni boshlang!");
 }
 document.getElementById("startBtn").textContent="▶ Boshlash";
 display();renderStats();
 }
 function renderStats(){
 document.getElementById("sessions").textContent=sessions;
-document.getElementById("minutes").textContent=totalMinutes+" min";
+document.getElementById("minutes").textContent=totalMinutes+" daqiqa";
 const key=new Date().toLocaleDateString();
 document.getElementById("todaySessions").textContent=history.filter(x=>new Date(x.date).toLocaleDateString()===key).length;
 const el=document.getElementById("history");
@@ -251,5 +251,15 @@ const goal=localStorage.getItem("lp_focus_goal");
 if(goal)showGoal(goal);
 display();renderStats();
 </script>
+
+<script>
+function goBack(event){
+ if(event) event.preventDefault();
+ if(window.history.length>1) window.history.back();
+ else window.location.href='index.html';
+ return false;
+}
+</script>
+
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11152d">
-<title>Finance Pro | LIFEPLANNER</title>
+<title>Moliya | LIFEPLANNER</title>
 <style>
 :root{
  --bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
@@ -109,17 +109,17 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
 <header>
  <div class="logo">LIFE<span>PLANNER.</span></div>
  <div class="head-actions">
-  <a class="back" href="index.html">← Bosh sahifa</a>
+  <a class="back" href="index.html" onclick="return goBack(event)">← Orqaga</a>
   <button class="icon-btn" onclick="toggleTheme()">☀️</button>
  </div>
 </header>
 
 <div class="hero">
- <div class="hero-label">✦ FINANCE PRO / UMUMIY BALANS</div>
+ <div class="hero-label">✦ MOLIYA / UMUMIY BALANS</div>
  <div class="balance" id="balance">0 UZS</div>
  <div class="hero-bottom">
   <span>Shaxsiy moliyaviy holat</span>
-  <span class="pill">● LIVE TRACKING</span>
+  <span class="pill">● JONLI NAZORAT</span>
  </div>
 </div>
 
@@ -133,7 +133,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
   <strong class="red" id="expense">0 UZS</strong>
  </div>
  <div class="stat">
-  <div class="stat-top"><span>Operatsiyalar</span><span class="stat-icon">⇄</span></div>
+  <div class="stat-top"><span>Amaliyotlar</span><span class="stat-icon">⇄</span></div>
   <strong id="count">0</strong>
  </div>
 </div>
@@ -154,7 +154,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
   <div class="card-title">Oylik byudjet</div>
   <div class="field">
    <label>Byudjet chegarasi (UZS)</label>
-   <input id="budgetInput" type="number" min="0" placeholder="Masalan: 5000000">
+   <input id="budgetInput" type="number" daqiqa="0" placeholder="Masalan: 5000000">
    <button class="primary" onclick="setBudget()">Byudjetni saqlash</button>
   </div>
   <div class="budget-row">
@@ -165,7 +165,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
  </div>
 </div>
 
-<div class="section-title">＋ Yangi operatsiya</div>
+<div class="section-title">＋ Yangi yozuv</div>
 <div class="card">
  <form id="moneyForm">
   <div class="type-switch">
@@ -175,7 +175,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
   <div class="form-grid">
    <div class="field">
     <label>Summa (UZS)</label>
-    <input id="amount" type="number" min="1" placeholder="150000" required>
+    <input id="amount" type="number" daqiqa="1" placeholder="150000" required>
    </div>
    <div class="field">
     <label>Kategoriya</label>
@@ -195,23 +195,23 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
     <input id="note" maxlength="100" placeholder="Masalan: Oylik maosh">
    </div>
    <div class="wide">
-    <button class="primary" style="width:100%" type="submit">＋ Operatsiyani saqlash</button>
+    <button class="primary" style="width:100%" type="submit">＋ Amaliyotni saqlash</button>
    </div>
   </div>
  </form>
 </div>
 
-<div class="section-title">Operatsiyalar tarixi</div>
+<div class="section-title">Amaliyotlar tarixi</div>
 <div class="card">
  <div class="history-head">
-  <strong>So‘nggi operatsiyalar</strong>
+  <strong>So‘nggi yozuvlar</strong>
   <input id="search" placeholder="Qidirish..." oninput="render()">
  </div>
  <div id="history"></div>
 </div>
 
 <a href="index.html" class="back-link">← LIFEPLANNER bosh sahifasiga qaytish</a>
-<footer>LIFEPLANNER · FINANCE PRO · YOUR MONEY, YOUR CONTROL</footer>
+<footer>LIFEPLANNER · MOLIYA · PULINGIZ — NAZORATINGIZDA</footer>
 </div>
 
 <script>
@@ -277,7 +277,7 @@ function render(){
    <div class="tx-left">
     <div class="tx-icon">${x.type==="income"?"💰":"🛍️"}</div>
     <div>
-     <div class="tx-note">${escapeHTML(x.note||x.category||"Operatsiya")}</div>
+     <div class="tx-note">${escapeHTML(x.note||x.category||"Amaliyot")}</div>
      <div class="tx-date">${escapeHTML(x.category||"Boshqa")} · ${new Date(x.date).toLocaleDateString("uz-UZ")}</div>
     </div>
    </div>
@@ -321,6 +321,16 @@ function toggleTheme(){
 if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
 render();
 </script>
+
+<script>
+function goBack(event){
+ if(event) event.preventDefault();
+ if(window.history.length>1) window.history.back();
+ else window.location.href='index.html';
+ return false;
+}
+</script>
+
 </body>
 </html>
 

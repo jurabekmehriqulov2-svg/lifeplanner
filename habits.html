@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11152d">
-<title>Habit Master Pro | LIFEPLANNER</title>
+<title>Odatlar Pro | LIFEPLANNER</title>
 <style>
 :root{
 --bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
@@ -83,16 +83,16 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
 <header>
 <div class="logo">LIFE<span>PLANNER.</span></div>
 <div style="display:flex;align-items:center;gap:12px">
-<a href="index.html" class="back">← Bosh sahifa</a>
+<a href="index.html" class="back" onclick="return goBack(event)">← Orqaga</a>
 <button class="icon-btn" onclick="theme()">☀️</button>
 </div>
 </header>
 
-<h1>Habit Master 🔥</h1>
+<h1>Odatlar 🔥</h1>
 <p class="sub">Har kuni 1% yaxshiroq bo‘ling. Natijani o‘zingiz yarating.</p>
 
 <section class="hero">
-<div class="hero-top"><span>✦ DAILY PERFORMANCE</span><span id="todayLabel"></span></div>
+<div class="hero-top"><span>✦ KUNLIK NATIJA</span><span id="todayLabel"></span></div>
 <div class="score"><span id="score">0</span><span id="total"> / 0</span></div>
 <strong>Bugungi natija</strong>
 <div class="progress"><div id="bar"></div></div>
@@ -100,7 +100,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
 </section>
 
 <div class="stats">
-<div class="stat"><small>🔥 Eng yaxshi streak</small><strong id="best">0 kun</strong></div>
+<div class="stat"><small>🔥 Eng uzun davomiylik</small><strong id="best">0 kun</strong></div>
 <div class="stat"><small>✓ Bajarilgan jami</small><strong id="completed">0</strong></div>
 <div class="stat"><small>🎯 Odatlar soni</small><strong id="habitCount">0</strong></div>
 </div>
@@ -109,10 +109,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
 <div class="card">
 <div class="hero-top" style="color:var(--muted);margin-bottom:13px">
 <strong id="monthTitle"></strong>
-<span>Joriy oy</span>
+<span>Shu oy</span>
 </div>
 <div class="calendar" id="calendar"></div>
-<p class="note">Yashil kunlarda barcha odatlar bajarilgan. Orange — bugungi sana.</p>
+<p class="note">Yashil kunlarda barcha odatlar bajarilgan. To‘q sariq rang — bugungi sana.</p>
 </div>
 
 <div class="section-title">＋ Yangi odat</div>
@@ -126,7 +126,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
 <div class="section-title">⚡ Mening odatlarim</div>
 <div id="habits"></div>
 
-<footer>LIFEPLANNER · HABIT MASTER PRO</footer>
+<footer>LIFEPLANNER · ODATLAR</footer>
 </div>
 
 <script>
@@ -235,5 +235,15 @@ if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light
 document.getElementById("todayLabel").textContent=today();
 render();
 </script>
+
+<script>
+function goBack(event){
+ if(event) event.preventDefault();
+ if(window.history.length>1) window.history.back();
+ else window.location.href='index.html';
+ return false;
+}
+</script>
+
 </body>
 </html>

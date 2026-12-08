@@ -91,8 +91,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:45px}
    <span id="initial">?</span>
   </div>
   <div class="profile-info">
-   <strong id="profileName">My Profile</strong>
-   <small>✦ MY PERSONAL SPACE</small>
+   <strong id="profileName">Mening profilim</strong>
+   <small>✦ SHAXSIY HUDUDIM</small>
   </div>
  </a>
 </header>
@@ -103,11 +103,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:45px}
 
  <section class="hero">
   <div class="hero-top">
-   <span>✦ YOUR DAILY PERFORMANCE</span>
-   <span>LIVE OVERVIEW</span>
+   <span>✦ YOUR KUNLIK NATIJA</span>
+   <span>UMUMIY KO‘RINISH</span>
   </div>
   <div class="score"><span id="score">0</span><span>/100</span></div>
-  <strong>Kunlik Life Score</strong>
+  <strong>Kunlik hayot ko‘rsatkichi</strong>
   <div class="progress"><div id="bar"></div></div>
   <div class="hero-top">
    <span>Bugungi rivojlanish</span>
@@ -117,19 +117,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:45px}
 
  <section class="stats">
   <div class="stat"><small>📅 Bugungi sana</small><strong id="date">—</strong></div>
-  <div class="stat"><small>🎯 Maqsadlar</small><strong>4 modul</strong></div>
-  <div class="stat"><small>⚡ Tizim</small><strong>Active</strong></div>
+  <div class="stat"><small>🎯 Maqsadlar</small><strong>4 bo‘lim</strong></div>
+  <div class="stat"><small>⚡ Tizim</small><strong>Faol</strong></div>
  </section>
 
  <div class="section-title">✦ Shaxsiy boshqaruv markazi</div>
  <section class="modules">
   <a class="module" href="finance.html">
    <div class="emoji">💰</div><span class="arrow">↗</span>
-   <h3>Finance Pro</h3><p>Daromad, xarajat, qarz va jamg‘arma nazorati.</p>
+   <h3>Moliya</h3><p>Daromad, xarajat, qarz va jamg‘arma nazorati.</p>
   </a>
   <a class="module" href="habits.html">
    <div class="emoji">🔥</div><span class="arrow">↗</span>
-   <h3>Habit Master</h3><p>Odatlar, kunlik belgilash va uzluksiz rivojlanish.</p>
+   <h3>Odatlar</h3><p>Odatlar, kunlik belgilash va uzluksiz rivojlanish.</p>
   </a>
   <a class="module" href="productivity.html">
    <div class="emoji">⚡</div><span class="arrow">↗</span>
@@ -137,24 +137,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:45px}
   </a>
   <a class="module" href="tasks.html">
    <div class="emoji">🎯</div><span class="arrow">↗</span>
-   <h3>Task Manager</h3><p>Vazifalar, ustuvorliklar va muddatlar.</p>
+   <h3>Vazifalar</h3><p>Vazifalar, ustuvorliklar va muddatlar.</p>
   </a>
  </section>
 
  <div class="section-title">⚙️ Shaxsiy sozlamalar</div>
  <div class="quick">
-  <a href="settings.html">⚙️ Settings</a>
+  <a href="settings.html">⚙️ Sozlamalar</a>
   <a href="tasks.html">＋ Yangi vazifa</a>
   <a href="habits.html">✓ Odatlarni belgilash</a>
  </div>
 </main>
 
-<footer>L I F E P L A N N E R · YOUR LIFE, YOUR SYSTEM</footer>
+<footer>L I F E P L A N N E R · HAYOTINGIZ — TIZIMINGIZ</footer>
 </div>
 
 <script>
 function updateProfile(){
- const name=localStorage.getItem("lp_name")||"My Profile";
+ const name=localStorage.getItem("lp_name")||"Mening profilim";
  const photo=localStorage.getItem("lp_avatar");
  document.getElementById("profileName").textContent=name;
 
@@ -168,7 +168,7 @@ function updateProfile(){
   avatar.appendChild(img);
  }else{
   const initial=document.createElement("span");
-  initial.textContent=name==="My Profile"?"?":name.trim()[0].toUpperCase();
+  initial.textContent=name==="Mening profilim"?"?":name.trim()[0].toUpperCase();
   avatar.appendChild(initial);
  }
 }

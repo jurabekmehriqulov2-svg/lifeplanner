@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11152d">
-<title>Task Manager Pro | LIFEPLANNER</title>
+<title>Vazifalar Pro | LIFEPLANNER</title>
 <style>
 :root{
 --bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
@@ -94,16 +94,16 @@ h1{font-size:28px}
 <header>
 <div class="logo">LIFE<span>PLANNER.</span></div>
 <div style="display:flex;gap:12px;align-items:center">
-<a class="back" href="index.html">← Bosh sahifa</a>
+<a class="back" href="index.html" onclick="return goBack(event)">← Orqaga</a>
 <button class="icon-btn" onclick="theme()">☀️</button>
 </div>
 </header>
 
-<h1>Task Manager 🎯</h1>
+<h1>Vazifalar 🎯</h1>
 <p class="sub">Rejalashtiring. Harakat qiling. Natijaga erishing.</p>
 
 <section class="hero">
-<div class="hero-top"><span>✦ TASK PERFORMANCE</span><span>YOUR DAILY PROGRESS</span></div>
+<div class="hero-top"><span>✦ VAZIFALAR NATIJASI</span><span>BUGUNGI NATIJANGIZ</span></div>
 <div class="hero-number"><span id="done">0</span><span> / <span id="total">0</span> vazifa</span></div>
 <strong>Umumiy bajarilish</strong>
 <div class="progress"><div id="bar"></div></div>
@@ -164,7 +164,7 @@ h1{font-size:28px}
 </form>
 </div>
 
-<div class="section-title">📌 Mening loyihalarim</div>
+<div class="section-title">📌 Mening vazifalarim</div>
 <div class="filters">
 <button class="filter active" data-filter="all">Barchasi</button>
 <button class="filter" data-filter="today">Bugun</button>
@@ -188,7 +188,7 @@ h1{font-size:28px}
 </section>
 </div>
 
-<footer>LIFEPLANNER · TASK MANAGER PRO</footer>
+<footer>LIFEPLANNER · VAZIFALAR</footer>
 </div>
 
 <script>
@@ -332,6 +332,16 @@ localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light
 if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
 render();
 </script>
+
+<script>
+function goBack(event){
+ if(event) event.preventDefault();
+ if(window.history.length>1) window.history.back();
+ else window.location.href='index.html';
+ return false;
+}
+</script>
+
 </body>
 </html>
 

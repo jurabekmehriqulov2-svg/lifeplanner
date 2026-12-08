@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11152d">
-<title>LIFEPLANNER — Settings</title>
+<title>LIFEPLANNER — Sozlamalar</title>
 <style>
 :root{
  --bg:#101429;--card:#1b203b;--card2:#222946;
@@ -23,6 +23,10 @@ body{
 }
 .container{max-width:700px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center}
+.header-actions{display:flex;align-items:center;gap:9px}
+.back-link{display:inline-flex;align-items:center;gap:6px;padding:11px 14px;
+ border-radius:12px;background:var(--card2);border:1px solid var(--border);
+ color:var(--text);text-decoration:none;font-size:13px;font-weight:bold}
 .logo{font-size:21px;font-weight:900;letter-spacing:1px}
 .logo span{color:var(--accent)}
 button{
@@ -77,7 +81,10 @@ footer{text-align:center;margin:30px 0 10px}
 
 <header>
  <div class="logo">LIFEPLANNER<span>.</span></div>
- <button class="secondary" onclick="toggleTheme()">☀️ / 🌙</button>
+ <div class="header-actions">
+  <a class="back-link" href="index.html" onclick="return goBack(event)">← Orqaga</a>
+  <button class="secondary" onclick="toggleTheme()">☀️ / 🌙</button>
+ </div>
 </header>
 
 <h1>Sozlamalar ⚙️</h1>
@@ -106,7 +113,7 @@ footer{text-align:center;margin:30px 0 10px}
  <input id="name" placeholder="Ismingizni kiriting" maxlength="50">
 
  <label>Elektron pochta</label>
- <input id="email" type="email" placeholder="Email manzilingiz">
+ <input id="email" type="email" placeholder="Elektron pochta manzilingiz">
 
  <button class="full" onclick="saveProfile()">Profilni saqlash</button>
  <p class="status" id="profileStatus"></p>
@@ -117,16 +124,15 @@ footer{text-align:center;margin:30px 0 10px}
  <label>Ilova tili</label>
  <select id="language" onchange="saveLanguage()">
   <option value="uz">🇺🇿 O‘zbekcha</option>
-  <option value="ru">🇷🇺 Русский</option>
-  <option value="en">🇬🇧 English</option>
+  
  </select>
- <p class="status">Til tanlovi saqlanadi. Boshqa sahifalarga tarjima keyingi bosqichda ulanadi.</p>
+ <p class="status">Interfeys o‘zbek tilida ishlaydi.</p>
 </div>
 
 <div class="card">
  <h3>🎨 Ko‘rinish</h3>
  <div class="row">
-  <span>Dark / Light rejimi</span>
+  <span>Qorong‘i / Yorug‘ rejim</span>
   <button onclick="toggleTheme()">Almashtirish</button>
  </div>
  <p class="status" id="themeStatus"></p>
@@ -135,7 +141,7 @@ footer{text-align:center;margin:30px 0 10px}
 <div class="card">
  <h3>📊 Ma’lumotlar</h3>
  <p class="muted">Ma’lumotlaringiz hozircha ushbu qurilma brauzerida saqlanadi.</p>
- <button class="full danger" onclick="clearData()">Barcha ma’lumotlarni tozalash</button>
+ <button class="full danger" onclick="clearData()">Barcha ma’lumotlarni o‘chirish</button>
 </div>
 
 <footer class="muted">LIFEPLANNER © 2026</footer>
@@ -245,7 +251,7 @@ function toggleTheme(){
 function applyTheme(){
  const mode=localStorage.getItem("lp_theme")||"dark";
  document.body.classList.toggle("light",mode==="light");
- $("themeStatus").textContent=mode==="light"?"Light rejimi yoqilgan":"Dark rejimi yoqilgan";
+ $("themeStatus").textContent=mode==="light"?"Yorug‘ rejim yoqilgan":"Qorong‘i rejim yoqilgan";
 }
 
 function clearData(){
@@ -265,6 +271,14 @@ $("language").value=localStorage.getItem("lp_language")||"uz";
 $("name").addEventListener("input",updateAvatar);
 applyTheme();
 updateAvatar();
+</script>
+<script>
+function goBack(event){
+ if(event) event.preventDefault();
+ if(window.history.length>1) window.history.back();
+ else window.location.href='index.html';
+ return false;
+}
 </script>
 </body>
 </html>
