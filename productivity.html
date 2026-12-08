@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFEPLANNER — Produktivlik</title>
+<style>
+:root{--bg:#0d1422;--card:#192438;--text:#fff;--muted:#9aa8bd;--blue:#3478f6}
+body.light{--bg:#f2f5fa;--card:#fff;--text:#172033;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:var(--bg);color:var(--text);font-family:Arial}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--blue);font-size:22px;font-weight:bold}
+button{border:0;border-radius:12px;padding:13px;background:var(--blue);color:white;cursor:pointer}
+h1{margin-top:32px}
+.muted{color:var(--muted)}
+.card{background:var(--card);padding:20px;border-radius:18px;margin:16px 0}
+.timer{text-align:center;font-size:64px;font-weight:bold;margin:25px 0;color:var(--blue)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.controls button{min-width:100px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #64748b;background:var(--bg);color:var(--text);margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">LIFEPLANNER.</div>
+<button onclick="theme()">☀️ / 🌙</button>
+</header>
+
+<h1>Produktivlik ⚡</h1>
+<p class="muted">Vaqtingizni boshqaring, maqsadlaringizga yaqinlashing.</p>
+
+<div class="card">
+<p class="muted" style="text-align:center">Pomodoro fokus taymeri</p>
+<div class="timer" id="timer">25:00</div>
+<div class="controls">
+<button onclick="start()">Boshlash</button>
+<button onclick="pause()">Pauza</button>
+<button onclick="reset()">Qayta</button>
+</div>
+<p class="muted" id="status" style="text-align:center">Ishga tayyor</p>
+</div>
+
+<div class="card">
+<h3>Fokus maqsadi</h3>
+<input id="goal" placeholder="Masalan: Nemis tilini o‘rganish">
+<button onclick="saveGoal()">Maqsadni saqlash</button>
+<p id="savedGoal" class="muted"></p>
+</div>
+
+<div class="card">
+<h3>Bugungi statistika</h3>
+<h2 id="sessions">0 ta fokus sessiyasi</h2>
+<p class="muted" id="minutes">0 daqiqa fokus</p>
+</div>
+
+<script>
+let duration=25*60;
+let remaining=duration;
+let interval=null;
+let sessions=Number(localStorage.getItem("lp_focus_sessions")||0);
+let totalMinutes=Number(localStorage.getItem("lp_focus_minutes")||0);
+
+function display(){
+ const m=Math.floor(remaining/60);
+ const s=remaining%60;
+ document.getElementById("timer").textContent=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function start(){
+ if(interval)return;
+ document.getElementById("status").textContent="Fokus davom etmoqda...";
+ interval=setInterval(()=>{
+  remaining--;
+  display();
+  if(remaining<=0){
+   clearInterval(interval);interval=null;
+   sessions++;totalMinutes+=25;
+   localStorage.setItem("lp_focus_sessions",sessions);
+   localStorage.setItem("lp_focus_minutes",totalMinutes);
+   document.getElementById("status").textContent="Ajoyib! Fokus sessiyasi tugadi 🎉";
+   renderStats();
+   alert("25 daqiqa fokus yakunlandi. Dam olish vaqti!");
+  }
+ },1000);
+}
+function pause(){
+ clearInterval(interval);interval=null;
+ document.getElementById("status").textContent="Pauza";
+}
+function reset(){
+ pause();remaining=duration;display();
+ document.getElementById("status").textContent="Qayta boshlashga tayyor";
+}
+function renderStats(){
+ document.getElementById("sessions").textContent=sessions+" ta fokus sessiyasi";
+ document.getElementById("minutes").textContent=totalMinutes+" daqiqa fokus";
+}
+function saveGoal(){
+ const value=document.getElementById("goal").value.trim();
+ if(!value)return;
+ localStorage.setItem("lp_focus_goal",value);
+ document.getElementById("savedGoal").textContent="Maqsad: "+value;
+}
+function theme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
+}
+if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
+const goal=localStorage.getItem("lp_focus_goal");
+if(goal)document.getElementById("savedGoal").textContent="Maqsad: "+goal;
+display();renderStats();
+</script>
+</body>
+</html>
