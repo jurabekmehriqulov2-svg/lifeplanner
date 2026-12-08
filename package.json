@@ -1,0 +1,14 @@
+
+{
+  "name": "lifeplanner-bot",
+  "version": "1.0.0",
+  "description": "LIFEPLANNER Telegram Bot",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
