@@ -1,0 +1,11 @@
+{
+  "name": "LIFEPLANNER",
+  "short_name": "LIFEPLANNER",
+  "description": "Your personal life management app",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1422",
+  "theme_color": "#3478f6",
+  "orientation": "portrait",
+  "icons": []
+}
