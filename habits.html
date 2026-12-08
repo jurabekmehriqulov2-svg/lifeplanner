@@ -4,51 +4,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LIFEPLANNER — Odatlar</title>
+<meta name="theme-color" content="#11152d">
+<title>Habit Master Pro | LIFEPLANNER</title>
 <style>
-:root{--bg:#0d1422;--card:#192438;--text:#fff;--muted:#9aa8bd;--blue:#3478f6}
-body.light{--bg:#f2f5fa;--card:#fff;--text:#172033;--muted:#718096}
+:root{
+--bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
+--text:#f8f8fc;--muted:#a9aec8;--line:#343b60;
+--accent:#ff762b;--green:#36d6a0;
+}
+body.light{
+--bg:#f3f5fa;--panel:#fff;--panel2:#edf0f7;
+--text:#19213a;--muted:#778198;--line:#e1e5ef;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:22px;background:var(--bg);color:var(--text);font-family:Arial}
+body{
+margin:0;background:radial-gradient(ellipse at top right,#38243d 0%,transparent 35%),var(--bg);
+color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+transition:.2s
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1050px;margin:auto;padding:22px 17px 90px}
 header{display:flex;justify-content:space-between;align-items:center}
-.logo{color:var(--blue);font-size:22px;font-weight:bold}
-button{border:0;border-radius:11px;padding:12px;background:var(--blue);color:white;cursor:pointer}
-h1{margin-top:32px}
-.muted{color:var(--muted)}
-.card{background:var(--card);padding:18px;border-radius:16px;margin:15px 0}
-input{width:100%;padding:14px;border-radius:10px;border:1px solid #64748b;background:var(--bg);color:var(--text);margin:10px 0}
-.progress{height:9px;background:#39465a;border-radius:10px;overflow:hidden}
-.progress div{height:100%;background:var(--blue);width:0}
-.habit{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.habit.done{opacity:.6}
-.habit.done strong{text-decoration:line-through}
-.remove{background:#e34d65;padding:8px}
+.logo{font-weight:900;font-size:20px;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.back{color:var(--muted);font-size:13px;text-decoration:none}
+.icon-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px;border-radius:13px}
+h1{font-size:32px;margin:27px 0 7px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.hero{
+background:linear-gradient(120deg,#292f56,#202543 65%,#493047);
+border:1px solid #454b70;border-radius:24px;padding:23px;margin-bottom:15px
+}
+.hero-top{display:flex;justify-content:space-between;color:#c4c9dc;font-size:12px;gap:10px}
+.score{font-size:43px;font-weight:900;margin:17px 0 5px}
+.score span{font-size:18px;color:var(--accent)}
+.progress{height:9px;background:#11152d;border-radius:20px;overflow:hidden;margin:16px 0 10px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#ff9b43,var(--accent));transition:.3s}
+.hero-bottom{display:flex;justify-content:space-between;color:#c4c9dc;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 26px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:21px;margin-top:10px}
+.section-title{font-weight:800;font-size:19px;margin:26px 0 13px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.day{background:var(--panel2);border:1px solid var(--line);border-radius:10px;text-align:center;padding:9px 2px;font-size:12px;color:var(--muted)}
+.day.active{border-color:var(--accent);color:var(--accent);font-weight:bold}
+.day.today{background:var(--accent);color:white;border-color:var(--accent)}
+.day.done{background:#1e604e;color:#65e9bb;border-color:#36a987}
+.day-head{font-size:10px;text-align:center;color:var(--muted);padding:5px 0}
+.add-box{display:grid;grid-template-columns:1fr auto;gap:9px}
+input{min-width:0;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);outline:none}
+input:focus{border-color:var(--accent)}
+.primary{background:var(--accent);border:0;border-radius:12px;color:white;padding:13px 16px;font-weight:800}
+.habit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.habit-left{display:flex;align-items:center;gap:11px;min-width:0}
+.habit-icon{width:43px;height:43px;flex-shrink:0;border-radius:14px;background:var(--panel2);display:grid;place-items:center;font-size:20px}
+.habit-name{font-weight:750;overflow-wrap:anywhere}
+.habit-meta{color:var(--muted);font-size:11px;margin-top:5px}
+.habit.done .habit-name{text-decoration:line-through;opacity:.65}
+.habit-actions{display:flex;gap:7px;flex-shrink:0}
+.check{width:38px;height:38px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;color:var(--text)}
+.check.active{background:var(--green);color:#102c25;border-color:var(--green)}
+.remove{background:transparent;border:1px solid var(--line);color:#ff647c;border-radius:11px;padding:8px}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.note{color:var(--muted);font-size:12px;line-height:1.6}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
+@media(max-width:420px){
+.wrap{padding:17px 12px 70px}h1{font-size:28px}
+.stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:17px}
+.add-box{grid-template-columns:1fr}.primary{width:100%}
+.habit{padding:13px}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-<div class="logo">LIFEPLANNER.</div>
-<button onclick="theme()">☀️ / 🌙</button>
+<div class="logo">LIFE<span>PLANNER.</span></div>
+<div style="display:flex;align-items:center;gap:12px">
+<a href="index.html" class="back">← Bosh sahifa</a>
+<button class="icon-btn" onclick="theme()">☀️</button>
+</div>
 </header>
 
-<h1>Odatlar 🎯</h1>
-<p class="muted">Har kuni kichik qadamlar bilan rivojlaning.</p>
+<h1>Habit Master 🔥</h1>
+<p class="sub">Har kuni 1% yaxshiroq bo‘ling. Natijani o‘zingiz yarating.</p>
 
-<div class="card">
-<p class="muted">Bugungi natija</p>
-<h2 id="score">0 / 0</h2>
+<section class="hero">
+<div class="hero-top"><span>✦ DAILY PERFORMANCE</span><span id="todayLabel"></span></div>
+<div class="score"><span id="score">0</span><span id="total"> / 0</span></div>
+<strong>Bugungi natija</strong>
 <div class="progress"><div id="bar"></div></div>
-<p class="muted" id="percent">0% bajarildi</p>
+<div class="hero-bottom"><span>Odatlar bajarilishi</span><span id="percent">0%</span></div>
+</section>
+
+<div class="stats">
+<div class="stat"><small>🔥 Eng yaxshi streak</small><strong id="best">0 kun</strong></div>
+<div class="stat"><small>✓ Bajarilgan jami</small><strong id="completed">0</strong></div>
+<div class="stat"><small>🎯 Odatlar soni</small><strong id="habitCount">0</strong></div>
 </div>
 
+<div class="section-title">📅 Oylik kalendar</div>
 <div class="card">
-<h3>Yangi odat qo‘shish</h3>
-<input id="habitInput" placeholder="Masalan: 30 daqiqa kitob o‘qish">
-<button onclick="addHabit()">+ Odat qo‘shish</button>
+<div class="hero-top" style="color:var(--muted);margin-bottom:13px">
+<strong id="monthTitle"></strong>
+<span>Joriy oy</span>
+</div>
+<div class="calendar" id="calendar"></div>
+<p class="note">Yashil kunlarda barcha odatlar bajarilgan. Orange — bugungi sana.</p>
 </div>
 
-<h3>Bugungi odatlar</h3>
+<div class="section-title">＋ Yangi odat</div>
+<div class="card">
+<div class="add-box">
+<input id="habitInput" maxlength="70" placeholder="Masalan: 30 daqiqa kitob o‘qish">
+<button class="primary" onclick="addHabit()">＋ Qo‘shish</button>
+</div>
+</div>
+
+<div class="section-title">⚡ Mening odatlarim</div>
 <div id="habits"></div>
+
+<footer>LIFEPLANNER · HABIT MASTER PRO</footer>
+</div>
 
 <script>
 const KEY="lp_habits_v1";
@@ -56,64 +135,104 @@ const DONE="lp_habits_done_v1";
 let habits=JSON.parse(localStorage.getItem(KEY)||"[]");
 let done=JSON.parse(localStorage.getItem(DONE)||"{}");
 
-function today(){
- return new Date().toISOString().slice(0,10);
+function dateKey(d){
+const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");
+return `${y}-${m}-${day}`;
+}
+function today(){return dateKey(new Date())}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function save(){
- localStorage.setItem(KEY,JSON.stringify(habits));
- localStorage.setItem(DONE,JSON.stringify(done));
- render();
+localStorage.setItem(KEY,JSON.stringify(habits));
+localStorage.setItem(DONE,JSON.stringify(done));
+render();
 }
 function addHabit(){
- const input=document.getElementById("habitInput");
- const title=input.value.trim();
- if(!title)return;
- habits.push({id:Date.now().toString(),title});
- input.value="";
- save();
+const input=document.getElementById("habitInput");
+const title=input.value.trim();
+if(!title)return;
+habits.push({id:Date.now().toString(),title});
+input.value="";
+save();
 }
-function toggle(id){
- const day=today();
- done[day]=done[day]||[];
- if(done[day].includes(id)){
-  done[day]=done[day].filter(x=>x!==id);
- }else{
-  done[day].push(id);
- }
- save();
+function toggle(id,day=today()){
+done[day]=done[day]||[];
+if(done[day].includes(id))done[day]=done[day].filter(x=>x!==id);
+else done[day].push(id);
+save();
 }
 function removeHabit(id){
- if(!confirm("Odatni o‘chirasizmi?"))return;
- habits=habits.filter(h=>h.id!==id);
- Object.keys(done).forEach(d=>done[d]=done[d].filter(x=>x!==id));
- save();
+if(!confirm("Bu odat va uning tarixini o‘chirasizmi?"))return;
+habits=habits.filter(h=>h.id!==id);
+Object.keys(done).forEach(d=>done[d]=done[d].filter(x=>x!==id));
+save();
+}
+function streak(id){
+let count=0,d=new Date();
+while(true){
+const key=dateKey(d);
+if(!(done[key]||[]).includes(id)){
+if(count===0&&key===today()){d.setDate(d.getDate()-1);continue}
+break;
+}
+count++;d.setDate(d.getDate()-1);
+}
+return count;
+}
+function renderCalendar(){
+const now=new Date(),year=now.getFullYear(),month=now.getMonth();
+const first=new Date(year,month,1).getDay();
+const offset=(first+6)%7;
+const days=new Date(year,month+1,0).getDate();
+document.getElementById("monthTitle").textContent=now.toLocaleDateString("uz-UZ",{month:"long",year:"numeric"});
+const names=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
+let html=names.map(n=>`<div class="day-head">${n}</div>`).join("");
+for(let i=0;i<offset;i++)html+='<div></div>';
+for(let n=1;n<=days;n++){
+const d=new Date(year,month,n),key=dateKey(d);
+const completed=(done[key]||[]).filter(id=>habits.some(h=>h.id===id)).length;
+const all=habits.length>0&&completed===habits.length;
+const isToday=key===today();
+html+=`<div class="day ${all?"done":""} ${isToday?"today":""}">${n}</div>`;
+}
+document.getElementById("calendar").innerHTML=html;
 }
 function render(){
- const completed=done[today()]||[];
- document.getElementById("score").textContent=completed.length+" / "+habits.length;
- const percent=habits.length?Math.round(completed.length/habits.length*100):0;
- document.getElementById("percent").textContent=percent+"% bajarildi";
- document.getElementById("bar").style.width=percent+"%";
+const completed=done[today()]||[];
+const valid=completed.filter(id=>habits.some(h=>h.id===id));
+const percent=habits.length?Math.round(valid.length/habits.length*100):0;
+document.getElementById("score").textContent=valid.length;
+document.getElementById("total").textContent=" / "+habits.length;
+document.getElementById("percent").textContent=percent+"%";
+document.getElementById("bar").style.width=percent+"%";
+document.getElementById("todayLabel").textContent=new Date().toLocaleDateString("uz-UZ",{day:"numeric",month:"short"});
+document.getElementById("habitCount").textContent=habits.length;
+document.getElementById("completed").textContent=Object.values(done).reduce((s,a)=>s+a.length,0);
+document.getElementById("best").textContent=(habits.length?Math.max(0,...habits.map(h=>streak(h.id))):0)+" kun";
 
- document.getElementById("habits").innerHTML=habits.length?habits.map(h=>{
- const isDone=completed.includes(h.id);
- return `<div class="card habit ${isDone?"done":""}">
- <div><strong>${escapeHTML(h.title)}</strong><p class="muted">${isDone?"Bajarildi ✓":"Bugun bajarilmagan"}</p></div>
- <div>
- <button onclick="toggle('${h.id}')">${isDone?"↩":"✓"}</button>
- <button class="remove" onclick="removeHabit('${h.id}')">×</button>
- </div>
- </div>`;
- }).join(""):'<p class="muted">Hozircha odatlar qo‘shilmagan.</p>';
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("habits").innerHTML=habits.length?habits.map((h,i)=>{
+const isDone=valid.includes(h.id);
+return `<div class="card habit ${isDone?"done":""}">
+<div class="habit-left">
+<div class="habit-icon">${["📚","💪","💧","🧠","🏃","🎯"][i%6]}</div>
+<div><div class="habit-name">${escapeHTML(h.title)}</div>
+<div class="habit-meta">🔥 ${streak(h.id)} kunlik streak · ${isDone?"Bugun bajarildi":"Bugun bajarilmagan"}</div></div>
+</div>
+<div class="habit-actions">
+<button class="check ${isDone?"active":""}" onclick="toggle('${h.id}')">${isDone?"✓":"○"}</button>
+<button class="remove" onclick="removeHabit('${h.id}')">×</button>
+</div>
+</div>`;
+}).join(""):'<div class="card empty">Hozircha odatlar yo‘q. Birinchi odatingizni qo‘shing! ✨</div>';
+renderCalendar();
 }
 function theme(){
- document.body.classList.toggle("light");
- localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
+document.body.classList.toggle("light");
+localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
 }
 if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
+document.getElementById("todayLabel").textContent=today();
 render();
 </script>
 </body>
