@@ -1,4 +1,4 @@
-const CACHE_NAME = "lifeplanner-reference-luxe-v3";
+const CACHE_NAME = "lifeplanner-reference-luxe-v4";
 
 const FILES = [
   "./",

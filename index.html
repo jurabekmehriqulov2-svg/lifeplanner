@@ -60,6 +60,25 @@ h1 span{color:#ff984b}.sub{color:#d0d5e3;margin:0;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:10px;margin-top:35px}
 @media(min-width:760px){.modules{grid-template-columns:repeat(4,1fr)}.welcome{padding:36px}.score-card{max-width:680px}.bottom-nav{bottom:18px;border-radius:22px;border-bottom:1px solid #ffffff18}}
 @media(max-width:480px){.wrap{padding:16px 14px 105px}.profile-info small{display:none}.profile{padding-right:8px}.welcome{padding:23px 18px}.score-card{padding:17px;gap:8px}.score{font-size:44px}.ring{width:88px;height:88px}.ring:before{inset:7px}.ring strong{font-size:18px}.stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:17px}.stat small{font-size:10px}.module{padding:14px;min-height:139px}.module h3{font-size:14px}}
+
+
+/* Real Life Score + Life Coach */
+.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 15px}
+.insight{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}
+.insight-head{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:11px;color:var(--muted);margin-bottom:12px}
+.insight-head strong{color:var(--text);font-size:12px;white-space:nowrap}
+.mini-track{height:6px;border-radius:20px;background:var(--panel2);overflow:hidden}
+.mini-track i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#9b8df5,#38d6a1);transition:width .35s}
+.coach-card{padding:20px;border-radius:21px;border:1px solid rgba(255,155,88,.2);background:linear-gradient(130deg,rgba(35,31,56,.96),rgba(20,27,48,.98));box-shadow:0 15px 35px #0002;margin:0 0 24px}
+body.light .coach-card{background:linear-gradient(130deg,#fff7ef,#fff)}
+.coach-top{display:flex;justify-content:space-between;align-items:center}
+.coach-kicker{font-size:10px;letter-spacing:1.8px;color:#ffad70;font-weight:900}
+.coach-card h2{font-size:18px;margin:6px 0 0}
+.coach-orb{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:#ff8b3620;color:#ffad70;font-size:25px}
+.coach-card p{font-size:13px;line-height:1.65;color:var(--muted);margin:14px 0}
+.coach-card>a{display:inline-block;color:#ffad70;text-decoration:none;font-size:12px;font-weight:850;padding:10px 13px;border-radius:11px;background:#ff8b3618}
+.coach-foot{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:13px}
+@media(max-width:480px){.insight-grid{gap:7px}.insight{padding:11px 9px}.insight-head{font-size:10px;display:grid;gap:5px}.insight-head strong{font-size:11px}.coach-card{padding:17px}}
 </style>
 </head>
 <body>
@@ -94,6 +113,17 @@ footer{text-align:center;color:var(--muted);font-size:10px;margin-top:35px}
  <div class="stat"><small>🎯 Asosiy bo‘limlar</small><strong>4 ta</strong></div>
  <div class="stat"><small>⚡ Tizim holati</small><strong>Faol</strong></div>
 </section>
+<section class="insight-grid" aria-label="Bugungi ko‘rsatkichlar">
+ <div class="insight"><div class="insight-head"><span>🌿 Odatlar</span><strong id="habitMetric">0%</strong></div><div class="mini-track"><i id="habitMetricBar"></i></div></div>
+ <div class="insight"><div class="insight-head"><span>🎯 Vazifalar</span><strong id="taskMetric">0%</strong></div><div class="mini-track"><i id="taskMetricBar"></i></div></div>
+ <div class="insight"><div class="insight-head"><span>⚡ Fokus</span><strong id="focusMetric">0/60 daq.</strong></div><div class="mini-track"><i id="focusMetricBar"></i></div></div>
+</section>
+<section class="coach-card">
+ <div class="coach-top"><div><div class="coach-kicker">✦ LIFE COACH</div><h2>Bugungi aqlli tavsiya</h2></div><span class="coach-orb">✧</span></div>
+ <p id="coachMessage">Ma’lumotlaringiz tahlil qilinmoqda...</p>
+ <a id="coachAction" href="habits.html">Odatlarni ko‘rish ↗</a>
+ <small class="coach-foot">Tavsiyalar ilovadagi kundalik faoliyatingiz asosida avtomatik shakllanadi.</small>
+</section>
 <div class="section-title">✦ Asosiy modullar</div>
 <section class="modules">
  <a class="module finance" href="finance.html"><div class="emoji">💰</div><h3>Moliya</h3><p>Daromad, xarajat va jamg‘arma</p><span class="arrow">↗</span></a>
@@ -125,16 +155,74 @@ function updateProfile(){
  if(photo){const img=document.createElement("img");img.src=photo;img.alt="Profil rasmi";avatar.appendChild(img)}
  else{const initial=document.createElement("span");initial.textContent=name==="Mening profilim"?"?":name.trim()[0].toUpperCase();avatar.appendChild(initial)}
 }
+function dayKey(d=new Date()){
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function safeRead(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}
+ catch(e){return fallback}
+}
+function setMetric(valueId,barId,value,label){
+ const valueEl=document.getElementById(valueId),bar=document.getElementById(barId);
+ if(valueEl)valueEl.textContent=label;
+ if(bar)bar.style.width=Math.max(0,Math.min(100,value))+"%";
+}
+function calculateLifeScore(){
+ const habits=safeRead("lp_habits_v1",[]);
+ const done=safeRead("lp_habits_done_v1",{});
+ const todayDone=Array.isArray(done[dayKey()])?done[dayKey()]:[];
+ const validDone=todayDone.filter(id=>habits.some(h=>String(h.id)===String(id)));
+ const habitPct=habits.length?Math.round(validDone.length/habits.length*100):null;
+
+ const tasks=safeRead("lp_tasks_v1",[]);
+ const completedTasks=tasks.filter(t=>(t.status|| (t.done?"done":"todo"))==="done").length;
+ const taskPct=tasks.length?Math.round(completedTasks/tasks.length*100):null;
+
+ const history=safeRead("lp_focus_history",[]);
+ const todayMinutes=history.filter(x=>x.date&&dayKey(new Date(x.date))===dayKey())
+   .reduce((sum,x)=>sum+Math.max(0,Number(x.minutes)||0),0);
+ const focusPct=Math.min(100,Math.round(todayMinutes/60*100));
+
+ const parts=[];
+ if(habitPct!==null)parts.push({value:habitPct,weight:40});
+ if(taskPct!==null)parts.push({value:taskPct,weight:40});
+ parts.push({value:focusPct,weight:20});
+ const weight=parts.reduce((s,p)=>s+p.weight,0);
+ const score=Math.round(parts.reduce((s,p)=>s+p.value*p.weight,0)/weight);
+ return {score,habitPct,taskPct,focusPct,todayMinutes,habitDone:validDone.length,habitTotal:habits.length,completedTasks,totalTasks:tasks.length};
+}
+function coachAdvice(s){
+ if(s.habitTotal>0&&s.habitDone<s.habitTotal){
+  return {message:`Bugun ${s.habitTotal-s.habitDone} ta odat hali bajarilmadi. Eng osonidan boshlang va bittasini hoziroq belgilang.`,action:"Odatlarni bajarish ↗",href:"habits.html"};
+ }
+ if(s.totalTasks>0&&s.completedTasks<s.totalTasks){
+  return {message:`Vazifalaringizdan ${s.totalTasks-s.completedTasks} tasi yakunlanmagan. Eng muhim bitta vazifani tanlab, uni tugatishga e’tibor qarating.`,action:"Vazifalarni ochish ↗",href:"tasks.html"};
+ }
+ if(s.todayMinutes<60){
+  return {message:`Bugun ${s.todayMinutes} daqiqa fokus ishladingiz. 60 daqiqalik kunlik maqsadga yetish uchun yana ${60-s.todayMinutes} daqiqa diqqat bilan ishlang.`,action:"Fokusni boshlash ↗",href:"productivity.html"};
+ }
+ return {message:"Ajoyib! Bugungi asosiy ko‘rsatkichlaringiz yaxshi. Endi natijani saqlab qoling va ertangi kun uchun bitta muhim maqsad belgilang.",action:"Ertangi vazifani rejalash ↗",href:"tasks.html"};
+}
+function renderLifeScore(){
+ const s=calculateLifeScore(),score=s.score;
+ document.getElementById("score").textContent=score;
+ document.getElementById("ringValue").textContent=score+"%";
+ document.getElementById("bar").style.width=score+"%";
+ document.getElementById("scoreRing").style.background=`conic-gradient(#ff8b36 0deg,#f7c84a ${score*1.8}deg,#37d7a2 ${score*3.6}deg,#ffffff20 ${score*3.6}deg)`;
+ document.getElementById("scoreText").textContent=score>=80?"Zo‘r natija! Shu ritmni davom ettiring.":score>=50?"Yaxshi boshlanish. Yana bir nechta vazifani bajaring.":"Kichik qadamdan boshlang — bugungi natijangizni o‘zgartira olasiz.";
+ setMetric("habitMetric","habitMetricBar",s.habitPct??0,s.habitPct===null?"Reja yo‘q":s.habitPct+"%");
+ setMetric("taskMetric","taskMetricBar",s.taskPct??0,s.taskPct===null?"Reja yo‘q":s.taskPct+"%");
+ setMetric("focusMetric","focusMetricBar",s.focusPct,`${s.todayMinutes}/60 daq.`);
+ const advice=coachAdvice(s);
+ document.getElementById("coachMessage").textContent=advice.message;
+ const link=document.getElementById("coachAction");link.textContent=advice.action;link.href=advice.href;
+}
 const now=new Date();
 document.getElementById("today").textContent=now.toLocaleDateString("uz-UZ",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 document.getElementById("date").textContent=now.toLocaleDateString("uz-UZ",{day:"2-digit",month:"short"});
 function applyTheme(){document.body.classList.toggle("light",(localStorage.getItem("lp_theme")||"dark")==="light")}
-applyTheme();updateProfile();
-const score=Number(localStorage.getItem("lp_daily_score")||0);
-document.getElementById("score").textContent=score;
-document.getElementById("ringValue").textContent=score+"%";
-document.getElementById("bar").style.width=Math.min(100,score)+"%";
-document.getElementById("scoreRing").style.background=`conic-gradient(#ff8b36 0deg,#f7c84a ${score*1.8}deg,#37d7a2 ${score*3.6}deg,#ffffff20 ${score*3.6}deg)`;
-document.getElementById("scoreText").textContent=score?"Bugungi natijangiz yangilanmoqda.":"Bugungi maqsadlaringiz sari birinchi qadamni qo‘ying.";
+applyTheme();updateProfile();renderLifeScore();
+window.addEventListener("pageshow",renderLifeScore);
+window.addEventListener("storage",renderLifeScore);
 </script>
 </body></html>
