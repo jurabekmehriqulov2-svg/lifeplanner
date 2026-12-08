@@ -1,1 +1,147 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFEPLANNER — Moliya</title>
+<style>
+:root{--bg:#0d1422;--card:#192438;--text:#fff;--muted:#9aa8bd;--blue:#3478f6}
+body.light{--bg:#f2f5fa;--card:#fff;--text:#172033;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:var(--blue)}
+button{border:0;border-radius:12px;padding:13px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+h1{margin-top:30px}
+.muted{color:var(--muted)}
+.balance{background:linear-gradient(135deg,#3478f6,#1744a8);padding:23px;border-radius:20px;margin:22px 0}
+.balance h2{font-size:30px;margin:10px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);padding:17px;border-radius:16px}
+.card h3{margin:8px 0}
+.green{color:#27c98b}.red{color:#ff647c}
+form{background:var(--card);padding:18px;border-radius:16px;margin-top:24px}
+input,select{width:100%;padding:13px;margin:8px 0 14px;border-radius:10px;border:1px solid #68778c;background:var(--bg);color:var(--text)}
+form button{width:100%}
+.transaction{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #526078}
+.transaction small{display:block;color:var(--muted);margin-top:5px}
+.delete{background:#e34d65;padding:8px 10px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">LIFEPLANNER.</div>
+<button onclick="toggleTheme()">☀️ / 🌙</button>
+</header>
+
+<h1>Moliya 💰</h1>
+<p class="muted">Daromad va xarajatlaringizni nazorat qiling.</p>
+
+<div class="balance">
+<p>Umumiy balans</p>
+<h2 id="balance">0 UZS</h2>
+<small>Moliyaviy holatingiz</small>
+</div>
+
+<div class="stats">
+<div class="card">
+<span class="muted">Kirim</span>
+<h3 class="green" id="income">0 UZS</h3>
+</div>
+<div class="card">
+<span class="muted">Chiqim</span>
+<h3 class="red" id="expense">0 UZS</h3>
+</div>
+</div>
+
+<form id="moneyForm">
+<h3>Yangi operatsiya</h3>
+<label>Operatsiya turi</label>
+<select id="type">
+<option value="income">Kirim</option>
+<option value="expense">Chiqim</option>
+</select>
+<label>Summa (UZS)</label>
+<input id="amount" type="number" min="1" placeholder="Masalan: 150000" required>
+<label>Izoh</label>
+<input id="note" type="text" placeholder="Masalan: Oylik maosh">
+<button type="submit">+ Saqlash</button>
+</form>
+
+<h3 style="margin-top:28px">Operatsiyalar tarixi</h3>
+<div id="history"></div>
+
+<script>
+const KEY="lifeplanner_finance_v1";
+let records=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function money(n){
+ return Number(n).toLocaleString("uz-UZ")+" UZS";
+}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(records));
+ render();
+}
+function render(){
+ let income=records.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0);
+ let expense=records.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+ document.getElementById("income").textContent=money(income);
+ document.getElementById("expense").textContent=money(expense);
+ document.getElementById("balance").textContent=money(income-expense);
+
+ const history=document.getElementById("history");
+ if(!records.length){
+  history.innerHTML='<p class="muted">Hozircha operatsiyalar yo‘q.</p>';
+  return;
+ }
+ history.innerHTML=[...records].reverse().map(x=>`
+ <div class="transaction">
+  <div>
+   <strong>${escapeHTML(x.note||"Izohsiz")}</strong>
+   <small>${new Date(x.date).toLocaleString("uz-UZ")}</small>
+  </div>
+  <div>
+   <strong class="${x.type==="income"?"green":"red"}">
+    ${x.type==="income"?"+":"−"}${money(x.amount)}
+   </strong>
+   <button class="delete" onclick="removeRecord('${x.id}')">O‘chirish</button>
+  </div>
+ </div>`).join("");
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+document.getElementById("moneyForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const amount=Number(document.getElementById("amount").value);
+ if(!Number.isFinite(amount)||amount<=0)return;
+ records.push({
+  id:crypto.randomUUID(),
+  type:document.getElementById("type").value,
+  amount,
+  note:document.getElementById("note").value.trim(),
+  date:new Date().toISOString()
+ });
+ save();
+ e.target.reset();
+});
+function removeRecord(id){
+ if(!confirm("Bu operatsiya o‘chirilsinmi?"))return;
+ records=records.filter(x=>x.id!==id);
+ save();
+}
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
+}
+if(localStorage.getItem("lp_theme")==="light"){
+ document.body.classList.add("light");
+}
+render();
+</script>
+</body>
+</html>
+
