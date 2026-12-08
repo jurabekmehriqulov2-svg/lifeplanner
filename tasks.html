@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFEPLANNER — Vazifalar</title>
+<style>
+:root{--bg:#0d1422;--card:#192438;--text:#fff;--muted:#9aa8bd;--blue:#3478f6}
+body.light{--bg:#f2f5fa;--card:#fff;--text:#172033;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:var(--bg);color:var(--text);font-family:Arial}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--blue);font-size:22px;font-weight:bold}
+button{border:0;border-radius:11px;padding:12px;background:var(--blue);color:white;cursor:pointer}
+h1{margin-top:32px}
+.muted{color:var(--muted)}
+.card{background:var(--card);padding:18px;border-radius:16px;margin:15px 0}
+input,select{width:100%;padding:13px;margin:8px 0 14px;border-radius:10px;border:1px solid #64748b;background:var(--bg);color:var(--text)}
+form button{width:100%}
+.task{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #46546a}
+.task.done strong{text-decoration:line-through;opacity:.5}
+.task-info{flex:1;min-width:0}
+.task-info small{display:block;color:var(--muted);margin-top:6px}
+.delete{background:#e34d65;padding:9px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">LIFEPLANNER.</div>
+<button onclick="theme()">☀️ / 🌙</button>
+</header>
+
+<h1>Vazifalar 📋</h1>
+<p class="muted">Rejalashtiring. Bajarib boring. Natijaga erishing.</p>
+
+<div class="stats">
+<div class="card">
+<span class="muted">Jami vazifalar</span>
+<h2 id="total">0</h2>
+</div>
+<div class="card">
+<span class="muted">Bajarilgan</span>
+<h2 id="completed">0</h2>
+</div>
+</div>
+
+<form class="card" id="taskForm">
+<h3>Yangi vazifa</h3>
+<input id="title" placeholder="Vazifa nomi" required>
+<input id="date" type="date">
+<select id="priority">
+<option value="1">Muhim</option>
+<option value="2" selected>O‘rtacha</option>
+<option value="3">Oddiy</option>
+</select>
+<button type="submit">+ Vazifa qo‘shish</button>
+</form>
+
+<h3>Mening rejalarim</h3>
+<div id="list"></div>
+
+<script>
+const KEY="lp_tasks_v1";
+let tasks=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(tasks));
+ render();
+}
+function addTask(e){
+ e.preventDefault();
+ const title=document.getElementById("title").value.trim();
+ if(!title)return;
+ tasks.push({
+  id:crypto.randomUUID(),
+  title,
+  date:document.getElementById("date").value,
+  priority:Number(document.getElementById("priority").value),
+  done:false
+ });
+ e.target.reset();
+ save();
+}
+function toggleTask(id){
+ tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
+ save();
+}
+function deleteTask(id){
+ if(!confirm("Vazifa o‘chirilsinmi?"))return;
+ tasks=tasks.filter(t=>t.id!==id);
+ save();
+}
+function render(){
+ const done=tasks.filter(t=>t.done).length;
+ document.getElementById("total").textContent=tasks.length;
+ document.getElementById("completed").textContent=done;
+ const priority={1:"Muhim",2:"O‘rtacha",3:"Oddiy"};
+ const sorted=[...tasks].sort((a,b)=>Number(a.done)-Number(b.done));
+ document.getElementById("list").innerHTML=sorted.length?sorted.map(t=>`
+ <div class="card task ${t.done?"done":""}">
+  <input type="checkbox" style="width:20px;height:20px;margin:0"
+   ${t.done?"checked":""} onchange="toggleTask('${t.id}')">
+  <div class="task-info">
+   <strong>${escapeHTML(t.title)}</strong>
+   <small>${t.date?"Muddat: "+t.date:"Muddat belgilanmagan"} · ${priority[t.priority]}</small>
+  </div>
+  <button class="delete" onclick="deleteTask('${t.id}')">×</button>
+ </div>`).join(""):'<p class="muted">Hozircha vazifalar yo‘q.</p>';
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function theme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
+}
+if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
+document.getElementById("taskForm").addEventListener("submit",addTask);
+render();
+</script>
+</body>
+</html>
