@@ -3,83 +3,113 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#3478f6">
-<meta name="description" content="LIFEPLANNER — shaxsiy hayot boshqaruv tizimi">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon.svg">
-<link rel="stylesheet" href="./style.css">
-<title>LIFEPLANNER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11152d">
+<title>LIFEPLANNER — Your Life, Your System</title>
 <style>
-body{padding:20px}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#3478f6}
-.welcome{margin:35px 0 25px}
-.welcome h1{font-size:28px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.module{background:var(--card,#192438);padding:22px 16px;border-radius:18px;color:var(--text,white);text-decoration:none}
-.module .emoji{font-size:30px}
-.module h3{margin:12px 0 5px}
-.module p{font-size:13px;color:var(--muted,#9aa8bd)}
-.menu{margin-top:25px}
+:root{--bg:#11152d;--panel:#1c2140;--panel2:#252b4d;--orange:#ff762b;--text:#f8f8fc;--muted:#a9aec8;--line:#343b60}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top right,#33233c 0%,transparent 38%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:24px 20px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:35px}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--orange)}
+.profile{background:var(--panel);padding:10px 15px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:13px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 10px}
+h1 span{color:var(--orange)}
+.sub{color:var(--muted);margin-bottom:28px}
+.hero{background:linear-gradient(120deg,#272d51,#1c2140 65%,#402b43);border:1px solid #41476a;border-radius:25px;padding:25px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:25px;top:10px;font-size:100px;color:#ffffff0b}
+.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}
+.score{font-size:54px;font-weight:850;margin:17px 0 5px}
+.score span{font-size:20px;color:var(--orange)}
+.progress{height:9px;background:#10152d;border-radius:20px;overflow:hidden;margin:17px 0 10px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#ff9a43,var(--orange));border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
+.stat,.module,.section-card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px}
+.stat small{color:var(--muted);display:block;margin-bottom:9px}
+.stat strong{font-size:23px}
+.section-title{font-size:20px;font-weight:800;margin:28px 0 15px}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.module{display:block;text-decoration:none;color:var(--text);transition:.2s;min-height:150px}
+.module:active{transform:scale(.98)}
+.module:hover{border-color:var(--orange)}
+.module .emoji{font-size:27px;margin-bottom:16px}
+.module h3{margin:0 0 7px;font-size:18px}
+.module p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.arrow{color:var(--orange);float:right}
+.quick{display:flex;gap:10px;flex-wrap:wrap}
+.quick a{color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);padding:12px 16px;border-radius:14px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:45px}
+@media(min-width:750px){.modules{grid-template-columns:repeat(4,1fr)}.hero{padding:34px}.module{min-height:175px}}
+@media(max-width:430px){.wrap{padding:19px 14px 90px}.stats{gap:8px}.stat{padding:13px 10px}.stat strong{font-size:19px}.stat small{font-size:11px}.profile{font-size:11px}}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-<div class="logo">LIFEPLANNER.</div>
-<button onclick="toggleTheme()">☀️ / 🌙</button>
+  <div class="logo">LIFE<span>PLANNER.</span></div>
+  <div class="profile">✦ MY PERSONAL SPACE</div>
 </header>
 
-<section class="welcome">
-<p class="muted">SHAXSIY BOSHQARUV TIZIMI</p>
-<h1>Hayotingizni boshqaring.</h1>
-<p class="muted">Bugun o‘zingiz uchun yangi imkoniyat yarating.</p>
-</section>
+<main>
+  <h1>Hayotingizni<br><span>boshqarishni boshlang.</span></h1>
+  <p class="sub" id="today">Bugun — yangi imkoniyatlar kuni.</p>
 
-<div class="grid">
-<a class="module" href="./finance.html">
-<div class="emoji">💰</div>
-<h3>Moliya</h3>
-<p>Kirim va chiqimlar</p>
-</a>
-<a class="module" href="./habits.html">
-<div class="emoji">🎯</div>
-<h3>Odatlar</h3>
-<p>Kundalik rivojlanish</p>
-</a>
-<a class="module" href="./productivity.html">
-<div class="emoji">⚡</div>
-<h3>Produktivlik</h3>
-<p>Fokus va vaqt</p>
-</a>
-<a class="module" href="./tasks.html">
-<div class="emoji">📋</div>
-<h3>Vazifalar</h3>
-<p>Kundalik rejalar</p>
-</a>
+  <section class="hero">
+    <div class="hero-top">
+      <span>✦ YOUR DAILY PERFORMANCE</span>
+      <span>LIVE OVERVIEW</span>
+    </div>
+    <div class="score"><span id="score">0</span><span>/100</span></div>
+    <strong>Kunlik Life Score</strong>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="hero-top">
+      <span>Bugungi rivojlanish</span>
+      <span id="scoreText">Boshlash vaqti!</span>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><small>📅 Bugungi sana</small><strong id="date">—</strong></div>
+    <div class="stat"><small>🎯 Maqsadlar</small><strong>4 modul</strong></div>
+    <div class="stat"><small>⚡ Tizim</small><strong>Active</strong></div>
+  </section>
+
+  <div class="section-title">✦ Shaxsiy boshqaruv markazi</div>
+  <section class="modules">
+    <a class="module" href="finance.html">
+      <div class="emoji">💰</div><span class="arrow">↗</span>
+      <h3>Finance Pro</h3><p>Daromad, xarajat, qarz va jamg‘arma nazorati.</p>
+    </a>
+    <a class="module" href="habits.html">
+      <div class="emoji">🔥</div><span class="arrow">↗</span>
+      <h3>Habit Master</h3><p>Odatlar, kunlik belgilash va uzluksiz rivojlanish.</p>
+    </a>
+    <a class="module" href="productivity.html">
+      <div class="emoji">⚡</div><span class="arrow">↗</span>
+      <h3>Productivity</h3><p>Diqqat, Pomodoro va samarali ish vaqti.</p>
+    </a>
+    <a class="module" href="tasks.html">
+      <div class="emoji">🎯</div><span class="arrow">↗</span>
+      <h3>Task Manager</h3><p>Vazifalar, ustuvorliklar va muddatlar.</p>
+    </a>
+  </section>
+
+  <div class="section-title">⚙️ Shaxsiy sozlamalar</div>
+  <div class="quick">
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="tasks.html">＋ Yangi vazifa</a>
+    <a href="habits.html">✓ Odatlarni belgilash</a>
+  </div>
+</main>
+<footer> L I F E P L A N N E R · YOUR LIFE, YOUR SYSTEM </footer>
 </div>
-
-<div class="menu">
-<a class="module" href="./settings.html" style="display:block">
-⚙️ <strong>Sozlamalar</strong>
-<p>Profil, til va dizayn</p>
-</a>
-</div>
-
-<p class="muted" style="text-align:center;margin-top:35px">
-LIFEPLANNER © 2026
-</p>
-
-<script src="./translations.js"></script>
-<script src="./app.js"></script>
 <script>
-function toggleTheme(){
- const light=document.body.classList.toggle("light");
- localStorage.setItem("lp_theme",light?"light":"dark");
-}
-if(localStorage.getItem("lp_theme")==="light"){
- document.body.classList.add("light");
-}
+const now=new Date();
+document.getElementById("today").textContent=now.toLocaleDateString("uz-UZ",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+document.getElementById("date").textContent=now.toLocaleDateString("uz-UZ",{day:"2-digit",month:"short"});
 </script>
 </body>
 </html>
+
