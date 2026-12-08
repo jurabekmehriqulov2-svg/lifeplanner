@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIFEPLANNER — Sozlamalar</title>
+<style>
+:root{--bg:#0d1422;--card:#192438;--text:#fff;--muted:#9aa8bd;--blue:#3478f6}
+body.light{--bg:#f2f5fa;--card:#fff;--text:#172033;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:var(--blue)}
+h1{margin-top:32px}
+.muted{color:var(--muted)}
+.card{background:var(--card);padding:19px;border-radius:16px;margin:16px 0}
+label{display:block;margin:14px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #64748b;border-radius:10px;background:var(--bg);color:var(--text)}
+button{border:0;border-radius:11px;padding:13px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.full{width:100%;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">LIFEPLANNER.</div>
+<button onclick="toggleTheme()">☀️ / 🌙</button>
+</header>
+
+<h1>Sozlamalar ⚙️</h1>
+<p class="muted">Ilovani o‘zingizga moslashtiring.</p>
+
+<div class="card">
+<h3>👤 Shaxsiy profil</h3>
+<label>Ismingiz</label>
+<input id="name" placeholder="Ismingizni kiriting">
+<label>Elektron pochta</label>
+<input id="email" type="email" placeholder="Email manzilingiz">
+<button class="full" onclick="saveProfile()">Profilni saqlash</button>
+</div>
+
+<div class="card">
+<h3>🌐 Til sozlamalari</h3>
+<label>Ilova tili</label>
+<select id="language" onchange="saveLanguage()">
+<option value="uz">🇺🇿 O‘zbekcha</option>
+<option value="ru">🇷🇺 Русский</option>
+<option value="en">🇬🇧 English</option>
+</select>
+</div>
+
+<div class="card">
+<h3>🎨 Ko‘rinish</h3>
+<div class="row">
+<span>Dark / Light rejimi</span>
+<button onclick="toggleTheme()">Almashtirish</button>
+</div>
+<p class="muted" id="themeStatus"></p>
+</div>
+
+<div class="card">
+<h3>📊 Ma’lumotlar</h3>
+<p class="muted">Ma’lumotlar hozircha ushbu qurilmaning brauzerida saqlanadi.</p>
+<button class="full" style="background:#d9485f" onclick="clearData()">Barcha ma’lumotlarni tozalash</button>
+</div>
+
+<p class="muted" style="text-align:center">LIFEPLANNER © 2026</p>
+
+<script>
+function saveProfile(){
+ localStorage.setItem("lp_name",document.getElementById("name").value.trim());
+ localStorage.setItem("lp_email",document.getElementById("email").value.trim());
+ alert("Profil saqlandi!");
+}
+function saveLanguage(){
+ const lang=document.getElementById("language").value;
+ localStorage.setItem("lp_language",lang);
+ alert("Til sozlamasi saqlandi!");
+}
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ const mode=document.body.classList.contains("light")?"light":"dark";
+ localStorage.setItem("lp_theme",mode);
+ updateTheme();
+}
+function updateTheme(){
+ const mode=localStorage.getItem("lp_theme")||"dark";
+ document.getElementById("themeStatus").textContent=
+ mode==="light"?"Light rejimi yoqilgan":"Dark rejimi yoqilgan";
+}
+function clearData(){
+ if(!confirm("Barcha LIFEPLANNER ma’lumotlari o‘chirilsinmi?"))return;
+ const keys=Object.keys(localStorage).filter(k=>k.startsWith("lp_")||k.startsWith("lifeplanner_"));
+ keys.forEach(k=>localStorage.removeItem(k));
+ alert("Mahalliy ma’lumotlar tozalandi.");
+ location.reload();
+}
+if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
+document.getElementById("name").value=localStorage.getItem("lp_name")||"";
+document.getElementById("email").value=localStorage.getItem("lp_email")||"";
+document.getElementById("language").value=localStorage.getItem("lp_language")||"uz";
+updateTheme();
+</script>
+</body>
+</html>
