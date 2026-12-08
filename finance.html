@@ -3,115 +3,294 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LIFEPLANNER — Moliya</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11152d">
+<title>Finance Pro | LIFEPLANNER</title>
 <style>
-:root{--bg:#0d1422;--card:#192438;--text:#fff;--muted:#9aa8bd;--blue:#3478f6}
-body.light{--bg:#f2f5fa;--card:#fff;--text:#172033;--muted:#718096}
+:root{
+ --bg:#11152d;--panel:#1c2140;--panel2:#252b4d;
+ --text:#f8f8fc;--muted:#a9aec8;--line:#343b60;
+ --accent:#ff762b;--green:#36d6a0;--red:#ff647c;
+}
+body.light{
+ --bg:#f3f5fa;--panel:#fff;--panel2:#edf0f7;
+ --text:#19213a;--muted:#778198;--line:#e1e5ef;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:22px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:bold;color:var(--blue)}
-button{border:0;border-radius:12px;padding:13px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
-h1{margin-top:30px}
-.muted{color:var(--muted)}
-.balance{background:linear-gradient(135deg,#3478f6,#1744a8);padding:23px;border-radius:20px;margin:22px 0}
-.balance h2{font-size:30px;margin:10px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--card);padding:17px;border-radius:16px}
-.card h3{margin:8px 0}
-.green{color:#27c98b}.red{color:#ff647c}
-form{background:var(--card);padding:18px;border-radius:16px;margin-top:24px}
-input,select{width:100%;padding:13px;margin:8px 0 14px;border-radius:10px;border:1px solid #68778c;background:var(--bg);color:var(--text)}
-form button{width:100%}
-.transaction{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid #526078}
-.transaction small{display:block;color:var(--muted);margin-top:5px}
-.delete{background:#e34d65;padding:8px 10px}
+body{
+ margin:0;background:radial-gradient(ellipse at top right,#38243d 0%,transparent 35%),var(--bg);
+ color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ transition:.25s;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1050px;margin:auto;padding:22px 18px 90px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.head-actions{display:flex;gap:9px}
+.icon-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:13px}
+.back{color:var(--muted);text-decoration:none;font-size:13px}
+h1{font-size:32px;margin:22px 0 6px}
+.subtitle{color:var(--muted);font-size:14px;margin:0 0 25px}
+.hero{
+ background:linear-gradient(120deg,#292f56,#202543 65%,#493047);
+ border:1px solid #454b70;border-radius:25px;padding:25px;
+ position:relative;overflow:hidden;margin-bottom:17px;
+}
+.hero:after{content:"₮";position:absolute;right:20px;top:-22px;
+ font-size:140px;font-weight:900;color:#ffffff0a}
+.hero-label{font-size:12px;color:#c4c9dc;letter-spacing:1px}
+.balance{font-size:clamp(30px,6vw,43px);font-weight:850;margin:17px 0 8px;overflow-wrap:anywhere}
+.hero-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#c4c9dc;font-size:13px}
+.pill{background:#ffffff18;border-radius:30px;padding:8px 12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:17px 0 27px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.stat-icon{font-size:20px}
+.stat strong{display:block;font-size:22px;margin-top:13px;overflow-wrap:anywhere}
+.green{color:var(--green)}.red{color:var(--red)}
+.section-title{font-size:19px;font-weight:800;margin:27px 0 14px}
+.grid{display:grid;grid-template-columns:1fr;gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:19px}
+.card-title{font-weight:750;margin-bottom:17px}
+.chart{height:12px;background:var(--panel2);border-radius:20px;overflow:hidden;display:flex}
+.chart-income{background:var(--green)}
+.chart-expense{background:var(--red)}
+.chart-legend{display:flex;justify-content:space-between;gap:10px;margin-top:13px;font-size:12px;color:var(--muted)}
+.budget-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:15px 0 9px}
+.budget-track{height:8px;background:var(--panel2);border-radius:20px;overflow:hidden}
+.budget-track div{height:100%;background:var(--accent);border-radius:20px;width:0}
+form{display:grid;gap:12px}
+label{font-size:12px;color:var(--muted)}
+input,select{
+ width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);
+ background:var(--bg);color:var(--text);outline:none;
+}
+input:focus,select:focus{border-color:var(--accent)}
+.primary{background:var(--accent);border:0;color:white;padding:14px;border-radius:13px;font-weight:800}
+.type-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.type-switch button{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.type-switch button.active{background:var(--accent);color:white;border-color:var(--accent)}
+.field{display:grid;gap:7px}
+.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.history-head input{max-width:190px;padding:10px}
+.transaction{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.transaction:last-child{border:0}
+.tx-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tx-icon{width:43px;height:43px;flex-shrink:0;border-radius:14px;background:var(--panel2);display:grid;place-items:center;font-size:20px}
+.tx-note{font-weight:700;overflow-wrap:anywhere}
+.tx-date{font-size:11px;color:var(--muted);margin-top:5px}
+.tx-right{text-align:right;flex-shrink:0}
+.tx-amount{font-weight:800;font-size:14px;white-space:nowrap}
+.delete{margin-top:7px;background:transparent;color:var(--red);border:0;font-size:11px}
+.empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}
+.back-link{display:inline-block;margin-top:25px;color:var(--muted);text-decoration:none;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
+@media(min-width:700px){
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:1.2fr .8fr}
+ .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .form-grid .wide{grid-column:1/-1}
+}
+@media(max-width:400px){
+ .wrap{padding:17px 13px 70px}
+ h1{font-size:27px}
+ .balance{font-size:29px}
+ .stat{padding:14px}
+ .stat strong{font-size:18px}
+ .history-head input{max-width:145px}
+}
 </style>
 </head>
 <body>
+<div class="wrap">
+
 <header>
-<div class="logo">LIFEPLANNER.</div>
-<button onclick="toggleTheme()">☀️ / 🌙</button>
+ <div class="logo">LIFE<span>PLANNER.</span></div>
+ <div class="head-actions">
+  <a class="back" href="index.html">← Bosh sahifa</a>
+  <button class="icon-btn" onclick="toggleTheme()">☀️</button>
+ </div>
 </header>
 
-<h1>Moliya 💰</h1>
-<p class="muted">Daromad va xarajatlaringizni nazorat qiling.</p>
-
-<div class="balance">
-<p>Umumiy balans</p>
-<h2 id="balance">0 UZS</h2>
-<small>Moliyaviy holatingiz</small>
+<div class="hero">
+ <div class="hero-label">✦ FINANCE PRO / UMUMIY BALANS</div>
+ <div class="balance" id="balance">0 UZS</div>
+ <div class="hero-bottom">
+  <span>Shaxsiy moliyaviy holat</span>
+  <span class="pill">● LIVE TRACKING</span>
+ </div>
 </div>
 
 <div class="stats">
-<div class="card">
-<span class="muted">Kirim</span>
-<h3 class="green" id="income">0 UZS</h3>
-</div>
-<div class="card">
-<span class="muted">Chiqim</span>
-<h3 class="red" id="expense">0 UZS</h3>
-</div>
+ <div class="stat">
+  <div class="stat-top"><span>Jami kirim</span><span class="stat-icon">↙️</span></div>
+  <strong class="green" id="income">0 UZS</strong>
+ </div>
+ <div class="stat">
+  <div class="stat-top"><span>Jami chiqim</span><span class="stat-icon">↗️</span></div>
+  <strong class="red" id="expense">0 UZS</strong>
+ </div>
+ <div class="stat">
+  <div class="stat-top"><span>Operatsiyalar</span><span class="stat-icon">⇄</span></div>
+  <strong id="count">0</strong>
+ </div>
 </div>
 
-<form id="moneyForm">
-<h3>Yangi operatsiya</h3>
-<label>Operatsiya turi</label>
-<select id="type">
-<option value="income">Kirim</option>
-<option value="expense">Chiqim</option>
-</select>
-<label>Summa (UZS)</label>
-<input id="amount" type="number" min="1" placeholder="Masalan: 150000" required>
-<label>Izoh</label>
-<input id="note" type="text" placeholder="Masalan: Oylik maosh">
-<button type="submit">+ Saqlash</button>
-</form>
+<div class="section-title">Moliyaviy tahlil</div>
+<div class="grid">
+ <div class="card">
+  <div class="card-title">Kirim va chiqim nisbati</div>
+  <div class="chart">
+   <div class="chart-income" id="incomeBar"></div>
+   <div class="chart-expense" id="expenseBar"></div>
+  </div>
+  <div class="chart-legend">
+   <span>🟢 Kirim</span><span>🔴 Chiqim</span>
+  </div>
+ </div>
+ <div class="card">
+  <div class="card-title">Oylik byudjet</div>
+  <div class="field">
+   <label>Byudjet chegarasi (UZS)</label>
+   <input id="budgetInput" type="number" min="0" placeholder="Masalan: 5000000">
+   <button class="primary" onclick="setBudget()">Byudjetni saqlash</button>
+  </div>
+  <div class="budget-row">
+   <span id="budgetSpent">Sarflangan: 0</span>
+   <span id="budgetPercent">0%</span>
+  </div>
+  <div class="budget-track"><div id="budgetBar"></div></div>
+ </div>
+</div>
 
-<h3 style="margin-top:28px">Operatsiyalar tarixi</h3>
-<div id="history"></div>
+<div class="section-title">＋ Yangi operatsiya</div>
+<div class="card">
+ <form id="moneyForm">
+  <div class="type-switch">
+   <button type="button" id="incomeBtn" class="active" onclick="chooseType('income')">＋ Kirim</button>
+   <button type="button" id="expenseBtn" onclick="chooseType('expense')">− Chiqim</button>
+  </div>
+  <div class="form-grid">
+   <div class="field">
+    <label>Summa (UZS)</label>
+    <input id="amount" type="number" min="1" placeholder="150000" required>
+   </div>
+   <div class="field">
+    <label>Kategoriya</label>
+    <select id="category">
+     <option value="Ish haqi">Ish haqi</option>
+     <option value="Oziq-ovqat">Oziq-ovqat</option>
+     <option value="Transport">Transport</option>
+     <option value="Uy-joy">Uy-joy</option>
+     <option value="Ta'lim">Ta'lim</option>
+     <option value="Biznes">Biznes</option>
+     <option value="Ko'ngilochar">Ko‘ngilochar</option>
+     <option value="Boshqa">Boshqa</option>
+    </select>
+   </div>
+   <div class="field wide">
+    <label>Izoh</label>
+    <input id="note" maxlength="100" placeholder="Masalan: Oylik maosh">
+   </div>
+   <div class="wide">
+    <button class="primary" style="width:100%" type="submit">＋ Operatsiyani saqlash</button>
+   </div>
+  </div>
+ </form>
+</div>
+
+<div class="section-title">Operatsiyalar tarixi</div>
+<div class="card">
+ <div class="history-head">
+  <strong>So‘nggi operatsiyalar</strong>
+  <input id="search" placeholder="Qidirish..." oninput="render()">
+ </div>
+ <div id="history"></div>
+</div>
+
+<a href="index.html" class="back-link">← LIFEPLANNER bosh sahifasiga qaytish</a>
+<footer>LIFEPLANNER · FINANCE PRO · YOUR MONEY, YOUR CONTROL</footer>
+</div>
 
 <script>
 const KEY="lifeplanner_finance_v1";
+const BUDGET_KEY="lifeplanner_monthly_budget";
 let records=JSON.parse(localStorage.getItem(KEY)||"[]");
+let selectedType="income";
 
 function money(n){
- return Number(n).toLocaleString("uz-UZ")+" UZS";
+ return Number(n||0).toLocaleString("uz-UZ")+" UZS";
+}
+function chooseType(type){
+ selectedType=type;
+ document.getElementById("incomeBtn").classList.toggle("active",type==="income");
+ document.getElementById("expenseBtn").classList.toggle("active",type==="expense");
 }
 function save(){
  localStorage.setItem(KEY,JSON.stringify(records));
  render();
 }
+function setBudget(){
+ const n=Number(document.getElementById("budgetInput").value);
+ if(!Number.isFinite(n)||n<0)return alert("Byudjet summasini to‘g‘ri kiriting.");
+ localStorage.setItem(BUDGET_KEY,String(n));
+ render();
+}
 function render(){
- let income=records.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0);
- let expense=records.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+ const income=records.filter(x=>x.type==="income").reduce((s,x)=>s+Number(x.amount),0);
+ const expense=records.filter(x=>x.type==="expense").reduce((s,x)=>s+Number(x.amount),0);
  document.getElementById("income").textContent=money(income);
  document.getElementById("expense").textContent=money(expense);
  document.getElementById("balance").textContent=money(income-expense);
+ document.getElementById("count").textContent=records.length;
 
+ const total=income+expense||1;
+ document.getElementById("incomeBar").style.width=(income/total*100)+"%";
+ document.getElementById("expenseBar").style.width=(expense/total*100)+"%";
+
+ const budget=Number(localStorage.getItem(BUDGET_KEY)||0);
+ document.getElementById("budgetInput").value=budget||"";
+ const month=new Date().getMonth(),year=new Date().getFullYear();
+ const monthly=records.filter(x=>{
+  const d=new Date(x.date);
+  return x.type==="expense"&&d.getMonth()===month&&d.getFullYear()===year;
+ }).reduce((s,x)=>s+Number(x.amount),0);
+ const percent=budget?Math.min(100,monthly/budget*100):0;
+ document.getElementById("budgetSpent").textContent="Sarflangan: "+money(monthly);
+ document.getElementById("budgetPercent").textContent=budget?Math.round(percent)+"%":"Belgilanmagan";
+ document.getElementById("budgetBar").style.width=percent+"%";
+
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=[...records].reverse().filter(x=>
+  (x.note||"").toLowerCase().includes(q)||
+  (x.category||"").toLowerCase().includes(q)
+ );
  const history=document.getElementById("history");
- if(!records.length){
-  history.innerHTML='<p class="muted">Hozircha operatsiyalar yo‘q.</p>';
+ if(!filtered.length){
+  history.innerHTML='<div class="empty">Hozircha operatsiyalar topilmadi.</div>';
   return;
  }
- history.innerHTML=[...records].reverse().map(x=>`
- <div class="transaction">
-  <div>
-   <strong>${escapeHTML(x.note||"Izohsiz")}</strong>
-   <small>${new Date(x.date).toLocaleString("uz-UZ")}</small>
+ history.innerHTML=filtered.map(x=>`
+  <div class="transaction">
+   <div class="tx-left">
+    <div class="tx-icon">${x.type==="income"?"💰":"🛍️"}</div>
+    <div>
+     <div class="tx-note">${escapeHTML(x.note||x.category||"Operatsiya")}</div>
+     <div class="tx-date">${escapeHTML(x.category||"Boshqa")} · ${new Date(x.date).toLocaleDateString("uz-UZ")}</div>
+    </div>
+   </div>
+   <div class="tx-right">
+    <div class="tx-amount ${x.type==="income"?"green":"red"}">${x.type==="income"?"+":"−"}${money(x.amount)}</div>
+    <button class="delete" onclick="removeRecord('${x.id}')">O‘chirish</button>
+   </div>
   </div>
-  <div>
-   <strong class="${x.type==="income"?"green":"red"}">
-    ${x.type==="income"?"+":"−"}${money(x.amount)}
-   </strong>
-   <button class="delete" onclick="removeRecord('${x.id}')">O‘chirish</button>
-  </div>
- </div>`).join("");
+ `).join("");
 }
 function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 document.getElementById("moneyForm").addEventListener("submit",e=>{
@@ -120,13 +299,15 @@ document.getElementById("moneyForm").addEventListener("submit",e=>{
  if(!Number.isFinite(amount)||amount<=0)return;
  records.push({
   id:crypto.randomUUID(),
-  type:document.getElementById("type").value,
+  type:selectedType,
   amount,
+  category:document.getElementById("category").value,
   note:document.getElementById("note").value.trim(),
   date:new Date().toISOString()
  });
  save();
  e.target.reset();
+ chooseType("income");
 });
 function removeRecord(id){
  if(!confirm("Bu operatsiya o‘chirilsinmi?"))return;
@@ -137,9 +318,7 @@ function toggleTheme(){
  document.body.classList.toggle("light");
  localStorage.setItem("lp_theme",document.body.classList.contains("light")?"light":"dark");
 }
-if(localStorage.getItem("lp_theme")==="light"){
- document.body.classList.add("light");
-}
+if(localStorage.getItem("lp_theme")==="light")document.body.classList.add("light");
 render();
 </script>
 </body>
